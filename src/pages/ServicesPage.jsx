@@ -65,9 +65,11 @@ export default function ServicesPage() {
 
           {/* Services Grid */}
           <div className="services-grid">
-            {filteredServices.map((service, idx) => (
+            {filteredServices.map((service, idx) => {
+              const localized = t.servicesMap?.[service.id];
+              return (
               <TiltCard key={service.id} className="service-card-wrapper" maxTilt={8}>
-                <div className="card-glass service-card">
+                <div className="card-glass service-card" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
                   <div className="service-card-header">
                     <div className="service-icon-box">
                       {getServiceIcon(service.icon)}
@@ -77,8 +79,8 @@ export default function ServicesPage() {
 
                   <span className="service-category-badge">{service.category}</span>
 
-                  <h3 className="service-title">{service.title}</h3>
-                  <p className="service-desc">{service.description}</p>
+                  <h3 className="service-title">{localized?.title || service.title}</h3>
+                  <p className="service-desc">{localized?.description || service.description}</p>
 
                   <div className="deliverables-box">
                     <span className="deliverables-title">{t.services.deliverablesTitle}</span>
@@ -100,7 +102,8 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </TiltCard>
-            ))}
+              );
+            })}
           </div>
 
           {/* Interactive Tech Architecture Showcase */}

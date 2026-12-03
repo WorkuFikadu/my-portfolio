@@ -1,22 +1,22 @@
 import React from 'react';
 import { personalData } from '../portfolioData';
 import { GraduationCap, Calendar } from 'lucide-react';
+import { useLanguage } from '../context/languageStore';
 
 export default function Education() {
   const { education } = personalData;
+  const { t, lang } = useLanguage();
 
   return (
     <section id="education" className="section-padding education-section">
       <div className="container">
-        <div className="section-header text-center">
+        <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <div className="badge-chip">
             <GraduationCap size={16} />
-            <span>Academic Pathway</span>
+            <span>{t.education.badge}</span>
           </div>
-          <h2 className="section-title">Education & Academic Journey</h2>
-          <p className="section-subtitle">
-            A continuous dedication to academic excellence, leadership development, and foundational computer science theory.
-          </p>
+          <h2 className="section-title">{t.education.title}</h2>
+          <p className="section-subtitle">{t.education.subtitle}</p>
         </div>
 
         <div className="timeline-wrapper">

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'worku-portfolio-v2';
+const CACHE_NAME = 'worku-portfolio-v3';
 
 self.addEventListener('install', (event) => {
   const baseUrl = self.registration.scope;
@@ -7,7 +7,9 @@ self.addEventListener('install', (event) => {
     `${baseUrl}index.html`,
     `${baseUrl}manifest.json`,
     `${baseUrl}app-icon.jpg`,
-    `${baseUrl}favicon.svg`
+    `${baseUrl}favicon.svg`,
+    `${baseUrl}robots.txt`,
+    `${baseUrl}sitemap.xml`
   ];
 
   event.waitUntil(

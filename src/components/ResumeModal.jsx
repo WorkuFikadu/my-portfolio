@@ -1,8 +1,56 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { personalData } from '../portfolioData';
-import { FileText, Printer, X, Mail, Phone, MapPin } from 'lucide-react';
+import { FileText, Printer, X, Mail, Phone, MapPin, Download } from 'lucide-react';
 import { fireConfetti } from '../utils/confetti';
+import { trackEvent } from '../utils/analytics';
+
+function downloadAtsResume() {
+  const certsText = personalData.certificates
+    .map((c) => `- ${c.title} — ${c.issuer} (${c.date})`)
+    .join('\n');
+
+  const projectsText = personalData.projects
+    .slice(0, 6)
+    .map((p) => `- ${p.title} (${p.techStack.join(', ')}): ${p.description}`)
+    .join('\n');
+
+  const content = [
+    `${personalData.fullName}`,
+    `${personalData.title} | ${personalData.roleTitle}`,
+    `Location: ${personalData.location}`,
+    `Phone: ${personalData.contact.primaryPhone} | Alt: ${personalData.contact.altPhone1}`,
+    `Email: ${personalData.contact.email}`,
+    `GitHub: ${personalData.contact.github}`,
+    `LinkedIn: ${personalData.contact.linkedin}`,
+    '',
+    'PROFESSIONAL SUMMARY',
+    personalData.bio,
+    `Languages: ${personalData.languagesSpoken.join(', ')}`,
+    '',
+    'TECHNICAL EXPERTISE',
+    `Languages: ${personalData.skills.languages.map((l) => l.name).join(', ')}`,
+    `Full-Stack: ${personalData.skills.fullstack.join(', ')}`,
+    `Mobile & Databases: ${personalData.skills.mobileAndDatabase.join(', ')}`,
+    `Workflow & Security: ${personalData.skills.toolsAndWorkflow.join(', ')}`,
+    '',
+    'SELECTED ENGINEERING PROJECTS',
+    projectsText,
+    '',
+    `VERIFIED HONORS & CERTIFICATIONS (${personalData.certificates.length})`,
+    certsText
+  ].join('\n');
+
+  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Worku-Fikadu-ATS-Resume-2026.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 
 export default function ResumeModal() {
   const [isOpen, setIsOpen] = useState(false);
@@ -18,6 +66,7 @@ export default function ResumeModal() {
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', handleKeyDown);
+    trackEvent('resume_modal_opened');
 
     return () => {
       document.body.style.overflow = prevOverflow;
@@ -27,14 +76,21 @@ export default function ResumeModal() {
 
   const handlePrint = () => {
     fireConfetti();
+    trackEvent('resume_exported', 'print_pdf');
     window.print();
+  };
+
+  const handleAtsDownload = () => {
+    fireConfetti();
+    trackEvent('resume_exported', 'ats_txt');
+    downloadAtsResume();
   };
 
   return (
     <>
-      <button 
+      <button
         type="button"
-        onClick={() => { setIsOpen(true); fireConfetti(); }} 
+        onClick={() => { setIsOpen(true); fireConfetti(); }}
         className="btn btn-outline btn-resume-trigger"
         title="View & Download Worku Fikadu's Professional CV"
       >
@@ -58,6 +114,10 @@ export default function ResumeModal() {
                 <span className="resume-badge">2026 Verified</span>
               </div>
               <div className="resume-header-actions">
+                <button type="button" onClick={handleAtsDownload} className="btn btn-sm btn-outline">
+                  <Download size={15} />
+                  <span>ATS Text (.txt)</span>
+                </button>
                 <button type="button" onClick={handlePrint} className="btn btn-sm btn-primary">
                   <Printer size={15} />
                   <span>Print / Save as PDF</span>
@@ -106,16 +166,16 @@ export default function ResumeModal() {
                   <div><strong>Full-Stack:</strong> React.js, Next.js, Node.js, Express.js, PHP, HTML5, CSS3</div>
                   <div><strong>Mobile:</strong> Flutter (Dart), React Native, Jetpack Compose, Android SDK</div>
                   <div><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB, Firebase</div>
-                  <div><strong>Systems & Security:</strong> RESTful APIs, JWT Auth, Microservices, Git, Agile/Scrum</div>
+                  <div><strong>Systems &amp; Security:</strong> RESTful APIs, JWT Auth, Microservices, Git, Agile/Scrum</div>
                 </div>
               </div>
 
               {/* Experience */}
               <div className="resume-section-block">
-                <h3 className="resume-sec-title">Work & Leadership Experience</h3>
+                <h3 className="resume-sec-title">Work &amp; Leadership Experience</h3>
                 <div className="resume-item">
                   <div className="resume-item-top">
-                    <h4>Technical Team Leader & Full-Stack Developer</h4>
+                    <h4>Technical Team Leader &amp; Full-Stack Developer</h4>
                     <span className="resume-date">Goldman Tech PLC</span>
                   </div>
                   <ul>
@@ -124,6 +184,17 @@ export default function ResumeModal() {
                     <li>Conducting code reviews, enforcing security best practices, and mentoring junior engineers.</li>
                   </ul>
                 </div>
+              </div>
+
+              {/* Flagship Engineering Projects */}
+              <div className="resume-section-block">
+                <h3 className="resume-sec-title">Selected Engineering Projects</h3>
+                <ul className="resume-certs-list">
+                  <li><strong>Ethiopian NPDMS:</strong> National patient record platform integrating Fayda Digital ID &amp; RBAC (React, Node.js, Express).</li>
+                  <li><strong>Bosa Addis Kebele System:</strong> Municipal resident digitization &amp; National ID linking (PHP, MySQL, JWT).</li>
+                  <li><strong>CBE Digital Banking Simulator:</strong> ACID-guarded digital wallet &amp; P2P transfer engine preventing double-spending.</li>
+                  <li><strong>Busa Gonofa Oromia Platform:</strong> Enterprise relief logistics &amp; regional dispatch system (TypeScript, React, Node.js).</li>
+                </ul>
               </div>
 
               {/* Education */}
@@ -140,16 +211,16 @@ export default function ResumeModal() {
 
               {/* Verified Certificates */}
               <div className="resume-section-block">
-                <h3 className="resume-sec-title">Verified Honors & Certifications</h3>
+                <h3 className="resume-sec-title">Verified Honors &amp; Certifications ({personalData.certificates.length})</h3>
                 <ul className="resume-certs-list">
                   <li><strong>Android Developer Fundamentals (Nanodegree):</strong> Udacity (Part of Accenture), July 2025.</li>
-                  <li><strong>Bruh-Ethiopia Innovative Business Idea (IBI) 2025:</strong> MoLS, EDI & SNV LIWAY Bootcamp.</li>
+                  <li><strong>Bruh-Ethiopia Innovative Business Idea (IBI) 2025:</strong> MoLS, EDI &amp; SNV LIWAY Bootcamp.</li>
                   <li><strong>Certificate of Mastery in Advanced Full-Stack Development:</strong> YAI Software Technologies.</li>
                   <li><strong>3rd Place - IDEEZA Cohort 7 Hackathon:</strong> Nationally recognized product engineering (Nov 2026).</li>
                   <li><strong>Cursor Hackathon Jimma:</strong> Certificate of Participation, Jimma University (Nov 2026).</li>
-                  <li><strong>Foundations of Artificial Intelligence (6-Week Training):</strong> InnoLearn Systems & Florida University Southeast.</li>
-                  <li><strong>Mastering AI with Effective Prompt Engineering:</strong> NAVT (Gov. of Nepal) & ING Impact (Nov 2026).</li>
-                  <li><strong>AI-200: Azure AI Cloud Solutions (Container Apps & KEDA Scaling):</strong> Cloud Completion Cert #629724 (Nov 2026).</li>
+                  <li><strong>Foundations of Artificial Intelligence (6-Week Training):</strong> InnoLearn Systems &amp; Florida University Southeast.</li>
+                  <li><strong>Mastering AI with Effective Prompt Engineering:</strong> NAVT (Gov. of Nepal) &amp; ING Impact (Nov 2026).</li>
+                  <li><strong>AI-200: Azure AI Cloud Solutions (Container Apps &amp; KEDA Scaling):</strong> Cloud Completion Cert #629724 (Nov 2026).</li>
                   <li><strong>Capture the Flag (CTF) Hacking Competition:</strong> Ethio Telecom — 6th Cyber Security Awareness Month (Nov 2026).</li>
                   <li><strong>Peer Reviewer Appreciation (5 Papers):</strong> 8th Int&apos;l Conference on ICT for Development for Africa (ICT4DA-2026, IEEE).</li>
                   <li><strong>Youth Training on Human Rights &amp; Transitional Justice:</strong> Ethiopian Human Rights Commission (EHRC), Oct 2026.</li>

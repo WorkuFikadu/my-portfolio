@@ -13,5 +13,31 @@
       "type": "image/jpeg",
       "purpose": "any maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Featured Projects",
+      "short_name": "Projects",
+      "url": "./#/projects",
+      "icons": [{ "src": "./app-icon.jpg", "sizes": "512x512" }]
+    },
+    {
+      "name": "12 Verified Certificates",
+      "short_name": "Certificates",
+      "url": "./#/certificates",
+      "icons": [{ "src": "./app-icon.jpg", "sizes": "512x512" }]
+    },
+    {
+      "name": "Engineering Insights",
+      "short_name": "Insights",
+      "url": "./#/insights",
+      "icons": [{ "src": "./app-icon.jpg", "sizes": "512x512" }]
+    },
+    {
+      "name": "Book Discovery Call",
+      "short_name": "Book Call",
+      "url": "./#/contact?book=1",
+      "icons": [{ "src": "./app-icon.jpg", "sizes": "512x512" }]
+    }
   ]
 }
