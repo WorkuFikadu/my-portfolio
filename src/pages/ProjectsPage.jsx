@@ -1,16 +1,21 @@
 import React, { useState, useMemo } from 'react';
 import { personalData } from '../portfolioData';
-import { FolderGit2, ExternalLink, CheckCircle2, Search, BookOpen } from 'lucide-react';
+import { FolderGit2, ExternalLink, CheckCircle2, Search, BookOpen, Play } from 'lucide-react';
 import { GithubIcon } from '../components/SocialIcons';
 import TiltCard from '../components/TiltCard';
 import ProjectCaseStudyModal from '../components/ProjectCaseStudyModal';
+import ProjectDemoModal from '../components/ProjectDemoModal';
 import GitHubStatsBar from '../components/GitHubStatsBar';
+import { useLanguage } from '../context/languageStore';
+import { trackEvent } from '../utils/analytics';
 
 export default function ProjectsPage() {
   const { projects } = personalData;
+  const { t, lang } = useLanguage();
   const [filter, setFilter] = useState('All');
   const [search, setSearch] = useState('');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [demoProject, setDemoProject] = useState(null);
 
   const categories = useMemo(
     () => ['All', ...new Set(projects.map((p) => p.category))],
@@ -31,14 +36,14 @@ export default function ProjectsPage() {
     <div className="page-animate pt-page">
       <section className="section-padding projects-page-section">
         <div className="container">
-          <div className="section-header text-center">
+          <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <div className="badge-chip">
               <FolderGit2 size={16} />
-              <span>Production Code &amp; Open Source</span>
+              <span>{t.projects.badge}</span>
             </div>
-            <h1 className="section-title">Verified GitHub Projects &amp; Systems</h1>
+            <h1 className="section-title">{t.projects.title}</h1>
             <p className="section-subtitle">
-              Real-world systems, government digitizations, national healthcare frameworks, fintech simulators, and mobile applications from my GitHub profile (<strong>@WorkuFikadu</strong>).
+              {t.projects.subtitle} (<strong>@WorkuFikadu</strong>)
             </p>
           </div>
 
@@ -132,11 +137,25 @@ export default function ProjectsPage() {
                     <div className="project-actions-row">
                       <button
                         type="button"
-                        onClick={() => setSelectedProject(project)}
+                        onClick={() => {
+                          setSelectedProject(project);
+                          trackEvent('case_study_open', project.id);
+                        }}
                         className="btn btn-sm btn-primary"
                       >
                         <BookOpen size={14} />
-                        <span>Case Study</span>
+                        <span>{t.projects.caseStudyBtn}</span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDemoProject(project);
+                          trackEvent('demo_preview_open', project.id);
+                        }}
+                        className="btn btn-sm btn-secondary"
+                      >
+                        <Play size={13} />
+                        <span>{t.projects.livePreviewBtn}</span>
                       </button>
                       {project.githubUrl && (
                         <a
@@ -166,6 +185,10 @@ export default function ProjectsPage() {
           <ProjectCaseStudyModal
             project={selectedProject}
             onClose={() => setSelectedProject(null)}
+          />
+          <ProjectDemoModal
+            project={demoProject}
+            onClose={() => setDemoProject(null)}
           />
         </div>
       </section>

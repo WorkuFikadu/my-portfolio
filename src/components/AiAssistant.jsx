@@ -6,6 +6,7 @@ import {
 import { personalData } from '../portfolioData';
 import { sanitizeInput } from '../utils/security';
 import { generateAiResponse } from '../utils/aiAssistantBrain';
+import { trackEvent } from '../utils/analytics';
 
 /**
  * Safely renders inline **bold** and *italic* segments using React elements
@@ -27,12 +28,12 @@ function renderFormattedLine(text) {
 const INITIAL_MESSAGE = {
   sender: 'bot',
   paragraphs: [
-    `Hello! I'm **Worku Fikadu's AI Portfolio Assistant**. Ask me anything about Worku's background, all 8 engineering services, Goldman Tech PLC leadership, projects, skills, or certifications.`,
-    `You can also ask **out-of-the-box tech or project questions** — I'll do my best to answer and connect you directly with Worku!`
+    `Hello! I'm **Worku Fikadu's AI Portfolio Assistant**. Ask me anything about Worku's background, all 9 engineering services, Goldman Tech PLC leadership, projects, skills, or 12 verified certifications.`,
+    `You can also ask **out-of-the-box tech or project questions** — I'll answer and connect you directly with Worku!`
   ],
   followUps: [
     'About Worku',
-    'All 8 Services',
+    'All 9 Services',
     'Featured Projects',
     'Tech Stack & Skills',
     'Certificates (12)',
@@ -47,12 +48,12 @@ export default function AiAssistant() {
   const [isTyping, setIsTyping] = useState(false);
   const navigate = useNavigate();
   const chatEndRef = useRef(null);
-  const replyTimerRef = useRef(null);
+  const abortRef = useRef(null);
 
   useEffect(() => {
     return () => {
-      if (replyTimerRef.current) {
-        clearTimeout(replyTimerRef.current);
+      if (abortRef.current) {
+        abortRef.current.abort();
       }
     };
   }, []);
@@ -75,7 +76,7 @@ export default function AiAssistant() {
     }
   }, [messages, isTyping, isOpen]);
 
-  const handleSend = (userText) => {
+  const handleSend = async (userText) => {
     const raw = typeof userText === 'string' ? userText : input;
     const textToSend = sanitizeInput(raw);
     if (!textToSend.trim() || isTyping) return;
@@ -85,21 +86,45 @@ export default function AiAssistant() {
       setInput('');
     }
     setIsTyping(true);
+    trackEvent('ai_chat_query');
 
-    if (replyTimerRef.current) {
-      clearTimeout(replyTimerRef.current);
+    let reply = null;
+
+    try {
+      if (abortRef.current) abortRef.current.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+      const timer = setTimeout(() => controller.abort(), 3200);
+
+      const resp = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: textToSend }),
+        signal: controller.signal
+      });
+      clearTimeout(timer);
+
+      if (resp.ok) {
+        const data = await resp.json();
+        if (data.liveAi && Array.isArray(data.paragraphs) && data.paragraphs.length > 0) {
+          reply = data;
+        }
+      }
+    } catch {
+      // Offline / static host / timeout: smoothly fall back to deterministic knowledge engine
     }
 
-    replyTimerRef.current = setTimeout(() => {
-      const response = generateAiResponse(textToSend);
-      setMessages((prev) => [...prev, { sender: 'bot', ...response }]);
-      setIsTyping(false);
-    }, 320);
+    if (!reply) {
+      reply = generateAiResponse(textToSend);
+    }
+
+    setMessages((prev) => [...prev, { sender: 'bot', ...reply }]);
+    setIsTyping(false);
   };
 
   const handleReset = () => {
-    if (replyTimerRef.current) {
-      clearTimeout(replyTimerRef.current);
+    if (abortRef.current) {
+      abortRef.current.abort();
     }
     setIsTyping(false);
     setMessages([INITIAL_MESSAGE]);
@@ -139,7 +164,7 @@ export default function AiAssistant() {
               <div>
                 <h4>Worku AI Assistant</h4>
                 <span className="ai-status-indicator">
-                  <span className="pulsing-dot mini"></span> Trained on Portfolio & Services
+                  <span className="pulsing-dot mini"></span> Portfolio AI · Hybrid Cloud &amp; Offline
                 </span>
               </div>
             </div>
@@ -268,7 +293,6 @@ export default function AiAssistant() {
               </div>
             )}
 
-            {/* Compact Follow-up / Suggested Inquiries */}
             {!isTyping && (
               <div className="ai-quick-prompts">
                 <span className="quick-title">Ask or Explore:</span>

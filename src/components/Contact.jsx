@@ -2,12 +2,15 @@ import React, { useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { personalData } from '../portfolioData';
 import {
-  Mail, Phone, MapPin, Send, ExternalLink, Check, Copy, Globe, MessageCircle
+  Mail, Phone, MapPin, Send, ExternalLink, Check, Copy, Globe, MessageCircle, UserPlus, Calendar
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { fireConfetti } from '../utils/confetti';
 import { sanitizeInput, checkRateLimit } from '../utils/security';
 import { useLanguage } from '../context/languageStore';
+import { downloadWorkuVCard } from '../utils/vcard';
+import { trackEvent } from '../utils/analytics';
+import BookingModal from './BookingModal';
 
 export default function Contact() {
   const { contact } = personalData;
@@ -15,6 +18,7 @@ export default function Contact() {
   const location = useLocation();
   const [copied, setCopied] = useState(false);
   const [sending, setSending] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(() => new URLSearchParams(location.search).get('book') === '1');
   const [submissionState, setSubmissionState] = useState(null);
   const [errorMsg, setErrorMsg] = useState('');
   const [formData, setFormData] = useState(() => ({
@@ -176,6 +180,29 @@ TikTok: @worku_goldman`;
                     <span className="channel-value">{contact.location}</span>
                   </div>
                 </div>
+              </div>
+
+              <div className="contact-quick-cta-row">
+                <button
+                  type="button"
+                  onClick={() => {
+                    downloadWorkuVCard();
+                    trackEvent('vcard_downloaded');
+                    fireConfetti();
+                  }}
+                  className="btn btn-outline btn-sm"
+                >
+                  <UserPlus size={15} />
+                  <span>{t.contact.saveVCardBtn}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setBookingOpen(true)}
+                  className="btn btn-primary btn-sm"
+                >
+                  <Calendar size={15} />
+                  <span>{t.contact.bookCallBtn}</span>
+                </button>
               </div>
 
               <div className="social-links-block">
@@ -360,6 +387,7 @@ TikTok: @worku_goldman`;
           </div>
         </div>
       </div>
+      <BookingModal isOpen={bookingOpen} onClose={() => setBookingOpen(false)} />
     </section>
   );
 }

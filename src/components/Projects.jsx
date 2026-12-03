@@ -1,26 +1,29 @@
 import React, { useState } from 'react';
 import { personalData } from '../portfolioData';
-import { FolderGit2, ExternalLink, CheckCircle2, BookOpen } from 'lucide-react';
+import { FolderGit2, ExternalLink, CheckCircle2, BookOpen, Play } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import ProjectCaseStudyModal from './ProjectCaseStudyModal';
+import ProjectDemoModal from './ProjectDemoModal';
 import GitHubStatsBar from './GitHubStatsBar';
+import { useLanguage } from '../context/languageStore';
+import { trackEvent } from '../utils/analytics';
 
 export default function Projects() {
   const { projects } = personalData;
+  const { t, lang } = useLanguage();
   const [selectedProject, setSelectedProject] = useState(null);
+  const [demoProject, setDemoProject] = useState(null);
 
   return (
     <section id="projects" className="section-padding projects-section">
       <div className="container">
-        <div className="section-header text-center">
+        <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <div className="badge-chip">
             <FolderGit2 size={16} />
-            <span>Engineering Portfolio</span>
+            <span>{t.projects.badge}</span>
           </div>
-          <h2 className="section-title">Featured Projects &amp; Systems</h2>
-          <p className="section-subtitle">
-            Real-world systems, government digitizations, financial platforms, and cross-platform mobile architectures designed and built by Worku Fikadu.
-          </p>
+          <h2 className="section-title">{t.projects.title}</h2>
+          <p className="section-subtitle">{t.projects.subtitle}</p>
         </div>
 
         <GitHubStatsBar />
@@ -83,11 +86,25 @@ export default function Projects() {
                 <div className="project-actions-row">
                   <button
                     type="button"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => {
+                      setSelectedProject(project);
+                      trackEvent('case_study_open', project.id);
+                    }}
                     className="btn btn-sm btn-primary"
                   >
                     <BookOpen size={14} />
-                    <span>Case Study</span>
+                    <span>{t.projects.caseStudyBtn}</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setDemoProject(project);
+                      trackEvent('demo_preview_open', project.id);
+                    }}
+                    className="btn btn-sm btn-secondary"
+                  >
+                    <Play size={13} />
+                    <span>{t.projects.livePreviewBtn}</span>
                   </button>
                   {project.githubUrl && (
                     <a
@@ -96,7 +113,7 @@ export default function Projects() {
                       rel="noopener noreferrer"
                       className="btn btn-sm btn-outline"
                     >
-                      <span>Source Code</span>
+                      <span>{t.projects.sourceBtn}</span>
                       <GithubIcon size={14} />
                     </a>
                   )}
@@ -109,6 +126,10 @@ export default function Projects() {
         <ProjectCaseStudyModal
           project={selectedProject}
           onClose={() => setSelectedProject(null)}
+        />
+        <ProjectDemoModal
+          project={demoProject}
+          onClose={() => setDemoProject(null)}
         />
       </div>
     </section>

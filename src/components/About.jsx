@@ -24,28 +24,28 @@ export default function About() {
 
         <div className="about-grid">
           {/* Story Content */}
-          <div className="about-text-column">
+          <div className="about-text-column" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <div className="story-card">
-              <h3 className="story-heading">Roots in Oromia & Gara Guri Foundations</h3>
+              <h3 className="story-heading">{t.about.storyIntroTitle}</h3>
               <p>{personalData.story.intro}</p>
               
               <div className="multilingual-callout">
                 <div className="callout-header">
                   <Languages size={22} className="text-accent" />
-                  <h4>Multilingual Advantage</h4>
+                  <h4>{t.about.storyMultiTitle}</h4>
                 </div>
                 <p>{personalData.story.multilingual}</p>
                 <div className="language-pills-row">
-                  {personalData.languagesSpoken.map((lang, idx) => (
-                    <span key={idx} className="lang-pill">{lang}</span>
+                  {personalData.languagesSpoken.map((langItem, idx) => (
+                    <span key={idx} className="lang-pill">{langItem}</span>
                   ))}
                 </div>
               </div>
 
-              <h3 className="story-heading mt-6">Boarding Excellence & First Encounter with Code</h3>
+              <h3 className="story-heading mt-6">{t.about.storyBoardingTitle}</h3>
               <p>{personalData.story.boarding}</p>
 
-              <h3 className="story-heading mt-6">University Rigor & Leadership</h3>
+              <h3 className="story-heading mt-6">{t.about.storyUnivTitle}</h3>
               <p>{personalData.story.university}</p>
             </div>
           </div>

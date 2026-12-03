@@ -13,7 +13,9 @@ export default function LanguageProvider({ children }) {
   });
 
   useEffect(() => {
+    const meta = LANGUAGES.find((l) => l.code === lang) || LANGUAGES[0];
     document.documentElement.lang = lang;
+    document.documentElement.dir = meta.dir;
     try {
       localStorage.setItem('wf_portfolio_lang', lang);
     } catch {

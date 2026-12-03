@@ -2,8 +2,10 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { personalData } from '../portfolioData';
 import { Award, ExternalLink, Calendar, X, ZoomIn } from 'lucide-react';
+import { useLanguage } from '../context/languageStore';
 
 export default function Certificates() {
+  const { t, lang } = useLanguage();
   const [selectedCert, setSelectedCert] = useState(null);
   const [activeFilter, setActiveFilter] = useState('All');
 
@@ -44,15 +46,13 @@ export default function Certificates() {
   return (
     <section id="certificates" className="section-padding certificates-section">
       <div className="container">
-        <div className="section-header text-center">
+        <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <div className="badge-chip">
             <Award size={16} />
-            <span>Honors & Certifications</span>
+            <span>{t.certificates.badge}</span>
           </div>
-          <h2 className="section-title">Verified Certifications & Achievements</h2>
-          <p className="section-subtitle">
-            Demonstrated mastery in software engineering, competitive hackathons, artificial intelligence, national entrepreneurship, and community ICT leadership.
-          </p>
+          <h2 className="section-title">{t.certificates.title}</h2>
+          <p className="section-subtitle">{t.certificates.subtitle}</p>
         </div>
 
         {/* Filter Pills */}
@@ -96,16 +96,31 @@ export default function Certificates() {
 
                 <h3 className="cert-title">{cert.title}</h3>
                 <p className="cert-issuer">Issued by: <strong>{cert.issuer}</strong></p>
+                {cert.credentialId && (
+                  <p className="cert-credential-id">Credential ID: <code>{cert.credentialId}</code></p>
+                )}
                 <p className="cert-desc">{cert.description}</p>
 
-                <div className="cert-actions">
-                  <button 
-                    onClick={() => setSelectedCert(cert)} 
+                <div className="cert-actions cert-actions-row">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(cert)}
                     className="btn btn-sm btn-outline btn-block"
                   >
-                    <span>Inspect Certificate</span>
+                    <span>{t.certificates.inspectBtn}</span>
                     <ExternalLink size={14} />
                   </button>
+                  {cert.verifyUrl && (
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm btn-primary cert-verify-link"
+                    >
+                      <span>{t.certificates.verifyBtn}</span>
+                      <ExternalLink size={13} />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>
@@ -169,6 +184,19 @@ export default function Certificates() {
                 <h4>{selectedCert.title}</h4>
                 <p>{selectedCert.issuer} {selectedCert.date && `• ${selectedCert.date}`}</p>
                 {selectedCert.description && <p className="modal-sub-desc">{selectedCert.description}</p>}
+                {selectedCert.verifyUrl && (
+                  <div className="mt-2">
+                    <a
+                      href={selectedCert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-sm btn-primary"
+                    >
+                      <span>Verify Official Credential</span>
+                      <ExternalLink size={14} />
+                    </a>
+                  </div>
+                )}
               </div>
             </div>
           </div>,

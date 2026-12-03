@@ -81,7 +81,7 @@ export default function ServicesPage() {
                   <p className="service-desc">{service.description}</p>
 
                   <div className="deliverables-box">
-                    <span className="deliverables-title">What You Receive:</span>
+                    <span className="deliverables-title">{t.services.deliverablesTitle}</span>
                     <ul className="deliverables-list">
                       {service.deliverables.map((item, dIdx) => (
                         <li key={dIdx}>

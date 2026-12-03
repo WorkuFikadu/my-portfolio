@@ -2,10 +2,12 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { personalData } from '../portfolioData';
-import { Users, Shield, Layers, Terminal, ZoomIn, X, ArrowRight } from 'lucide-react';
+import { Users, Shield, Layers, Terminal, ZoomIn, X, ArrowRight, Image as ImageIcon } from 'lucide-react';
+import { useLanguage } from '../context/languageStore';
 
 export default function Leadership() {
   const { business } = personalData;
+  const { t, lang } = useLanguage();
   const [posterOpen, setPosterOpen] = useState(false);
 
   useEffect(() => {
@@ -47,14 +49,14 @@ export default function Leadership() {
   return (
     <section id="leadership" className="section-padding leadership-section">
       <div className="container">
-        <div className="section-header text-center">
+        <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <div className="badge-chip">
             <Shield size={16} />
-            <span>Corporate Leadership & Real Impact</span>
+            <span>{t.leadership.badge}</span>
           </div>
-          <h2 className="section-title">Technical Leadership at {business.company}</h2>
+          <h2 className="section-title">{t.leadership.title}</h2>
           <p className="section-subtitle">
-            {business.tagline} — Overseeing technical roadmaps, mentoring developers, and architecting robust digital infrastructure.
+            {business.tagline} — {t.leadership.subtitle}
           </p>
         </div>
 
@@ -145,10 +147,14 @@ export default function Leadership() {
               <div className="poster-highlights">
                 <span>Business Websites</span> • <span>E-Commerce</span> • <span>Web Applications</span>
               </div>
-              <div className="mt-6">
+              <div className="mt-6 poster-cta-row">
                 <Link to="/services" className="btn btn-primary btn-sm">
                   <span>Explore Engineering Services</span>
                   <ArrowRight size={15} />
+                </Link>
+                <Link to="/gallery" className="btn btn-outline btn-sm">
+                  <ImageIcon size={15} />
+                  <span>Open Full Media Gallery</span>
                 </Link>
               </div>
             </div>

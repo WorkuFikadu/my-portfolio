@@ -1,11 +1,17 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { personalData } from '../portfolioData';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Activity, BookOpen, Image as ImageIcon } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, InstagramIcon } from './SocialIcons';
+import { useLanguage } from '../context/languageStore';
+import { getAnalyticsSnapshot } from '../utils/analytics';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Footer() {
+  const { t, lang } = useLanguage();
+  const metrics = getAnalyticsSnapshot();
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -14,10 +20,21 @@ export default function Footer() {
     <footer className="portfolio-footer">
       <div className="container footer-container">
         <div className="footer-top">
-          <div className="footer-brand">
+          <div className="footer-brand" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <h3>{personalData.name}</h3>
             <p>{personalData.roleTitle}</p>
-            <p className="footer-tagline">"Transforming Ethiopia's digital future — one connection at a time."</p>
+            <p className="footer-tagline">&ldquo;{t.footer.tagline}&rdquo;</p>
+          </div>
+
+          <div className="footer-quick-links">
+            <Link to="/insights" className="footer-nav-chip">
+              <BookOpen size={14} />
+              <span>{t.footer.insightsLink}</span>
+            </Link>
+            <Link to="/gallery" className="footer-nav-chip">
+              <ImageIcon size={14} />
+              <span>{t.footer.galleryLink}</span>
+            </Link>
           </div>
 
           <div className="footer-social-links">
@@ -32,16 +49,22 @@ export default function Footer() {
             </a>
           </div>
 
-          <button onClick={scrollToTop} className="scroll-top-btn" aria-label="Scroll to top">
+          <button type="button" onClick={scrollToTop} className="scroll-top-btn" aria-label="Scroll to top">
             <ArrowUp size={20} />
           </button>
         </div>
 
         <div className="footer-bottom">
           <p>© {CURRENT_YEAR} {personalData.name}. All rights reserved.</p>
-          <p className="built-with">
-            Built with React.js & modern engineering standards.
-          </p>
+          <div className="footer-meta-right">
+            <span className="footer-analytics-pill" title="Cookie-free local session telemetry">
+              <Activity size={13} className="text-emerald" />
+              <span>{metrics.pageViews} views · {metrics.uniqueSectionsVisited} sections explored</span>
+            </span>
+            <p className="built-with">
+              Built with React.js &amp; modern engineering standards.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

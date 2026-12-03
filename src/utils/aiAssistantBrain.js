@@ -336,7 +336,7 @@ export function generateAiResponse(rawQuestion) {
   if (bestIntent === 'services' && bestScore >= 3) {
     return {
       paragraphs: [
-        `Worku Fikadu & Goldman Tech PLC deliver **8 end-to-end technology services** for startups, enterprises, and public institutions:`
+        `Worku Fikadu & Goldman Tech PLC deliver **${personalData.services.length} end-to-end technology services** for startups, enterprises, and public institutions:`
       ],
       bullets: personalData.services.map((s, i) => `${i + 1}. ${s.title} (${s.category})`),
       recommendation: `Tell me which service fits your goal — or contact Worku directly to book a discovery call and get started.`,

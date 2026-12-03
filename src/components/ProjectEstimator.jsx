@@ -1,7 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Calculator, Clock, Layers, Sparkles, ArrowRight, Check, Copy, MessageCircle } from 'lucide-react';
+import { Calculator, Clock, Layers, Sparkles, ArrowRight, Check, Copy, MessageCircle, Calendar } from 'lucide-react';
 import { personalData } from '../portfolioData';
+import BookingModal from './BookingModal';
+import { trackEvent } from '../utils/analytics';
 
 const SOLUTION_OPTIONS = [
   {
@@ -67,6 +69,7 @@ export default function ProjectEstimator() {
   const [scaleId, setScaleId] = useState('growth');
   const [selectedAddons, setSelectedAddons] = useState(['payments']);
   const [copied, setCopied] = useState(false);
+  const [bookingOpen, setBookingOpen] = useState(false);
   const navigate = useNavigate();
 
   const toggleAddon = (id) => {
@@ -112,6 +115,7 @@ export default function ProjectEstimator() {
   };
 
   const handleSendToContact = () => {
+    trackEvent('estimator_sent_to_contact', estimate.sol.id);
     navigate('/contact', {
       state: {
         prefillSubject: `Project Inquiry: ${estimate.sol.label} (${estimate.scale.label})`,
@@ -227,6 +231,14 @@ export default function ProjectEstimator() {
               <ArrowRight size={16} />
             </button>
             <div className="estimator-secondary-actions">
+              <button
+                type="button"
+                onClick={() => setBookingOpen(true)}
+                className="btn btn-secondary btn-sm"
+              >
+                <Calendar size={15} />
+                <span>Book 15-Min Call</span>
+              </button>
               <a
                 href={whatsappUrl}
                 target="_blank"
@@ -244,6 +256,11 @@ export default function ProjectEstimator() {
           </div>
         </div>
       </div>
+      <BookingModal
+        isOpen={bookingOpen}
+        onClose={() => setBookingOpen(false)}
+        defaultTopic={estimate.sol.label}
+      />
     </div>
   );
 }

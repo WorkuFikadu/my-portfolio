@@ -1,12 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { personalData } from '../portfolioData';
-import { ArrowRight, Globe, ShieldCheck, Award, Send, Terminal, Sparkles, Calculator } from 'lucide-react';
+import { ArrowRight, Globe, ShieldCheck, Award, Send, Terminal, Sparkles, Calculator, BookOpen, Image as ImageIcon } from 'lucide-react';
 import TiltCard from '../components/TiltCard';
 import TypewriterText from '../components/TypewriterText';
 import InstallAppBtn from '../components/InstallAppBtn';
 import ResumeModal from '../components/ResumeModal';
 import TechSolutionsShowcase from '../components/TechSolutionsShowcase';
+import RecognitionsSection from '../components/RecognitionsSection';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import { useLanguage } from '../context/languageStore';
 
@@ -169,8 +170,23 @@ console.log('🚀 Ready to build impactful software together.');`}</code></pre>
           </div>
 
           <TechSolutionsShowcase />
+
+          <div className="home-explore-strip mt-12">
+            <Link to="/insights" className="btn btn-outline">
+              <BookOpen size={17} />
+              <span>Read Engineering Insights</span>
+              <ArrowRight size={15} />
+            </Link>
+            <Link to="/gallery" className="btn btn-outline">
+              <ImageIcon size={17} />
+              <span>Explore Media &amp; Portrait Gallery</span>
+              <ArrowRight size={15} />
+            </Link>
+          </div>
         </div>
       </section>
+
+      <RecognitionsSection />
     </div>
   );
 }

@@ -419,6 +419,7 @@ export const personalData = {
       title: "Certificate of Mastery: Advanced Full-Stack Development",
       issuer: "YAI Software Technologies",
       mentor: "Mr. Amansisa Gutu",
+      credentialId: "YAIFWDR10072025",
       date: "2025",
       description: "Acknowledging mastery of essential concepts and practical application of advanced Full-Stack Web Development, hands-on projects, and production engineering.",
       image: `${import.meta.env.BASE_URL}images/cert-yai-fullstack.jpg`,
@@ -473,6 +474,7 @@ export const personalData = {
       id: "azure-ai-200-keda",
       title: "AI-200: Azure AI Cloud Solutions — Container Apps, Revisions & KEDA Scaling",
       issuer: "Azure AI Cloud Solutions Training (Certificate #629724)",
+      credentialId: "Cert #629724",
       date: "November 17, 2026",
       description: "Certificate of Completion (1 hr 17 m) focused on cloud-native Azure Container Apps Environments, revision management, and KEDA event-driven autoscaling.",
       image: `${import.meta.env.BASE_URL}images/cert-azure-ai-200-keda.jpg`,
@@ -482,6 +484,8 @@ export const personalData = {
       id: "udacity-android-fundamentals",
       title: "Android Developer Fundamentals (Verified Nanodegree Completion)",
       issuer: "Udacity (Part of Accenture)",
+      credentialId: "bbfe5d02-5qz9-11f0-bea7-bf4482996d8",
+      verifyUrl: "https://www.udacity.com/certificate/e/bbfe5d02-5qz9-11f0-bea7-bf4482996d8",
       date: "July 3, 2025",
       description: "Verified Nanodegree Program completion confirming foundational Android mobile application engineering, lifecycle architecture, and UI development.",
       image: `${import.meta.env.BASE_URL}images/cert-udacity-android-fundamentals.jpg`,
@@ -518,34 +522,108 @@ export const personalData = {
 
   mediaShowcase: [
     {
-      title: "Executive Portrait",
+      id: "worku-outdoor-portrait",
+      title: "Executive Outdoor Portrait",
       subtitle: "Worku Fikadu — Software Developer & Technical Team Leader",
+      category: "Executive Portraits",
+      description: "Official executive headshot representing Worku Fikadu across engineering consultancy and software leadership engagements.",
       image: `${import.meta.env.BASE_URL}images/worku-executive-portrait.jpg`
     },
     {
-      title: "Goldman Tech PLC Brand Showcase",
-      subtitle: "Build · Solve · Lead — Modern, responsive web & e-commerce applications",
+      id: "worku-studio-portrait",
+      title: "Goldman Tech PLC Executive Portrait",
+      subtitle: "Technical Team Leader · Innovating for a Digital Ethiopia",
+      category: "Executive Portraits",
+      description: "Studio portrait at Goldman Tech PLC headquarters, Jimma / Addis Ababa.",
+      image: `${import.meta.env.BASE_URL}images/profile-portrait.jpg`
+    },
+    {
+      id: "goldman-brand-poster",
+      title: "Goldman Tech PLC — Build · Solve · Lead",
+      subtitle: "Business Websites · E-Commerce · Web Applications",
+      category: "Brand Posters",
+      description: "Official promotional showcase highlighting modern, responsive web and enterprise application solutions.",
       image: `${import.meta.env.BASE_URL}images/goldman-brand-poster.jpg`
     },
     {
-      title: "Goldman Tech PLC Leadership",
-      subtitle: "Technical Team Leader directing development sprints",
+      id: "goldman-team",
+      title: "Goldman Tech PLC Engineering Squad",
+      subtitle: "Technical Team Leader directing full-stack & mobile sprints",
+      category: "Leadership & Team",
+      description: "Cross-functional engineering collaboration across Frontend, UI/UX, Backend, and Mobile App squads.",
       image: `${import.meta.env.BASE_URL}images/goldman-team.jpg`
     },
     {
-      title: "Executive Workstation",
+      id: "goldman-leader",
+      title: "Executive Workstation & Sprint Planning",
       subtitle: "Worku Fikadu at Goldman Tech PLC Head Office",
+      category: "Leadership & Team",
+      description: "Lead, Code, Mentor, Build — aligning architecture blueprints with sprint goals.",
       image: `${import.meta.env.BASE_URL}images/goldman-leader.jpg`
     },
     {
-      title: "Web Development Roadmap & Architecture",
-      subtitle: "Full-Stack Engineering Journey Overview",
+      id: "web-dev-journey",
+      title: "The Web Development Journey Roadmap",
+      subtitle: "HTML5 · CSS3 · JavaScript ES6+ · React Architecture",
+      category: "Brand Posters",
+      description: "Visual educational roadmap outlining modern frontend engineering from semantic HTML to scalable React hooks.",
       image: `${import.meta.env.BASE_URL}images/poster-web-dev-journey.jpg`
     },
     {
-      title: "Developer Banner",
+      id: "developer-banner",
+      title: "Full-Stack Developer Showcase Banner",
       subtitle: "Building digital solutions that are fast, responsive, and scalable",
+      category: "Brand Posters",
+      description: "Core stack overview spanning HTML, CSS, JavaScript, React, Node.js, and MongoDB.",
       image: `${import.meta.env.BASE_URL}images/banner-developer-hero.jpg`
+    }
+  ],
+
+  recognitions: [
+    {
+      id: "rec-bosa-addis",
+      organization: "Jimma City Administration — Bosa Addis Kebele",
+      role: "Public Sector ICT Digitization Recognition",
+      period: "2018 E.C. (2025/2026 G.C.)",
+      summary: "Awarded an official Certificate of Appreciation (Waraqaa Ragaa) for outstanding leadership in public ICT digitization, community database harmonization, and National ID integration.",
+      credentialTag: "Verified Municipal Commendation",
+      certId: "bosa-addis-ict"
+    },
+    {
+      id: "rec-ieee-ict4da",
+      organization: "IEEE Ethiopia & Africa Council · ICT4DA-2026",
+      role: "Peer Reviewer (5 Research Papers)",
+      period: "2026",
+      summary: "Recognized by General Chair Dr. Abinew Ali Ayele and Steering Committee Dr. Ethiopia Nigussie (University of Turku & Malmö University) for dedicated peer-review service.",
+      credentialTag: "International Academic Service",
+      certId: "ict4da-2026-reviewer"
+    },
+    {
+      id: "rec-yai-mastery",
+      organization: "YAI Software Technologies (Mentor: Mr. Amansisa Gutu)",
+      role: "Mastery in Advanced Full-Stack Development",
+      period: "2025 · ID: YAIFWDR10072025",
+      summary: "Certified mastery across full-stack engineering principles, practical project delivery, and production web systems under mentorship at YAI Software Technologies.",
+      credentialTag: "Production Engineering Mastery",
+      certId: "yai-mastery"
+    },
+    {
+      id: "rec-ethio-telecom-ctf",
+      organization: "Ethio Telecom — Technology & Operations",
+      role: "6th Cyber Security Awareness Month CTF Participant",
+      period: "November 3, 2026",
+      summary: "Recognized by Tsegaye Emanuel (Deputy CEO, Technology and Operations) for active participation in the national Capture the Flag (CTF) cybersecurity hacking competition.",
+      credentialTag: "National Cybersecurity Recognition",
+      certId: "ethio-telecom-ctf"
+    },
+    {
+      id: "rec-ideeza-mols",
+      organization: "IDEEZA Cohort 7 & MoLS / EDI Bruh-Ethiopia",
+      role: "3rd Place Hackathon Winner & Startup Pitch Bootcamp",
+      period: "2025 — 2026",
+      summary: "Honored with 3rd Place at IDEEZA Cohort 7 Hackathon and completed the national Bruh-Ethiopia Innovative Business Idea bootcamp led by MoLS, EDI, and SNV LIWAY.",
+      credentialTag: "Innovation & Hackathon Honor",
+      certId: "ideeza-hackathon"
     }
   ]
 };

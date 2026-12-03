@@ -3,11 +3,13 @@ import { createPortal } from 'react-dom';
 import { useNavigate } from 'react-router-dom';
 import {
   Search, Terminal, Home, User, Briefcase, Award,
-  Code, FolderGit2, Mail, Phone, ExternalLink, X, ArrowRight, Calculator, Languages
+  Code, FolderGit2, Mail, Phone, ExternalLink, X, ArrowRight, Calculator, Languages,
+  BookOpen, Image as ImageIcon, Calendar, UserPlus
 } from 'lucide-react';
 import { personalData } from '../portfolioData';
 import { LANGUAGES } from '../utils/translations';
 import { useLanguage } from '../context/languageStore';
+import { downloadWorkuVCard } from '../utils/vcard';
 
 export default function CommandPalette() {
   const [open, setOpen] = useState(false);
@@ -25,7 +27,11 @@ export default function CommandPalette() {
     { title: `Inspect ${personalData.certificates.length} Verified Certificates`, section: 'Navigation', icon: <Award size={16} />, action: () => { navigate('/certificates'); setOpen(false); } },
     { title: 'View Skills & Tech Stack', section: 'Navigation', icon: <Code size={16} />, action: () => { navigate('/skills'); setOpen(false); } },
     { title: 'Browse GitHub Projects (PDMS, Kebele, Banking)', section: 'Navigation', icon: <FolderGit2 size={16} />, action: () => { navigate('/projects'); setOpen(false); } },
+    { title: 'Read Technical Insights & Architecture Notes', section: 'Navigation', icon: <BookOpen size={16} />, action: () => { navigate('/insights'); setOpen(false); } },
+    { title: 'Open Media & Executive Portrait Gallery', section: 'Navigation', icon: <ImageIcon size={16} />, action: () => { navigate('/gallery'); setOpen(false); } },
     { title: 'Get In Touch / Contact', section: 'Navigation', icon: <Mail size={16} />, action: () => { navigate('/contact'); setOpen(false); } },
+    { title: 'Book a 15-Min Discovery Call', section: 'Tools', icon: <Calendar size={16} />, action: () => { navigate('/contact?book=1'); setOpen(false); } },
+    { title: 'Save Contact Card (.vcf vCard)', section: 'Quick Action', icon: <UserPlus size={16} />, action: () => { downloadWorkuVCard(); setOpen(false); } },
     ...LANGUAGES.map((l) => ({
       title: `Switch Language: ${l.label} (${l.short})`,
       section: 'Language',
