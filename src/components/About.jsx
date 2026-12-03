@@ -52,6 +52,22 @@ export default function About() {
 
           {/* Vision & Mission Cards */}
           <div className="vision-mission-column">
+            {/* Executive Portrait Card */}
+            <div className="card-glass about-portrait-card">
+              <div className="about-portrait-frame">
+                <img
+                  src={`${import.meta.env.BASE_URL}images/worku-executive-portrait.jpg`}
+                  alt={`${personalData.name} — Executive Portrait`}
+                  className="about-portrait-img"
+                />
+                <div className="about-portrait-badge">
+                  <span>{personalData.name}</span>
+                  <span className="dot-sep">·</span>
+                  <span>Goldman Tech PLC</span>
+                </div>
+              </div>
+            </div>
+
             {/* Vision */}
             <div className="card-glass vision-box">
               <div className="card-icon-title">

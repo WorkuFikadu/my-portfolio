@@ -35,7 +35,7 @@ const INITIAL_MESSAGE = {
     'All 8 Services',
     'Featured Projects',
     'Tech Stack & Skills',
-    'Certificates (5)',
+    'Certificates (12)',
     'Contact & Hire'
   ]
 };

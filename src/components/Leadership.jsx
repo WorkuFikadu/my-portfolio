@@ -1,9 +1,30 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { personalData } from '../portfolioData';
-import { Users, Shield, Layers, Terminal } from 'lucide-react';
+import { Users, Shield, Layers, Terminal, ZoomIn, X, ArrowRight } from 'lucide-react';
 
 export default function Leadership() {
   const { business } = personalData;
+  const [posterOpen, setPosterOpen] = useState(false);
+
+  useEffect(() => {
+    if (!posterOpen) return undefined;
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setPosterOpen(false);
+      }
+    };
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [posterOpen]);
 
   const coreStrengths = [
     {
@@ -42,9 +63,9 @@ export default function Leadership() {
           {/* Card 1: Team Photo */}
           <div className="leadership-card">
             <div className="leadership-img-box">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/goldman-team.jpg`} 
-                alt="Goldman Tech Team Sprints" 
+              <img
+                src={`${import.meta.env.BASE_URL}images/goldman-team.jpg`}
+                alt="Goldman Tech Team Sprints"
                 className="leadership-img"
               />
               <div className="leadership-badge-overlay">
@@ -65,9 +86,9 @@ export default function Leadership() {
           {/* Card 2: Executive Desk */}
           <div className="leadership-card">
             <div className="leadership-img-box">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/goldman-leader.jpg`} 
-                alt="Worku Fikadu at Desk" 
+              <img
+                src={`${import.meta.env.BASE_URL}images/goldman-leader.jpg`}
+                alt="Worku Fikadu at Desk"
                 className="leadership-img"
               />
               <div className="leadership-badge-overlay gold">
@@ -100,7 +121,74 @@ export default function Leadership() {
             </div>
           ))}
         </div>
+
+        {/* Official Goldman Tech PLC Brand Showcase Poster */}
+        <div className="leadership-poster-strip mt-12">
+          <div className="poster-card-glass">
+            <div className="poster-image-box leadership-brand-poster-box" onClick={() => setPosterOpen(true)}>
+              <img
+                src={`${import.meta.env.BASE_URL}images/goldman-brand-poster.jpg`}
+                alt="Goldman Tech PLC — Worku Fikadu Brand Poster"
+                className="poster-img leadership-brand-poster-img"
+              />
+              <div className="cert-hover-overlay">
+                <ZoomIn size={28} className="zoom-icon" />
+                <span>Enlarge Brand Poster</span>
+              </div>
+            </div>
+            <div className="poster-info">
+              <span className="badge-chip">Goldman Tech PLC · Brand Identity</span>
+              <h3>Build · Solve · Lead — Innovating for a Digital Ethiopia</h3>
+              <p>
+                Turning bold ideas into modern, responsive, and user-friendly web applications, business websites, and e-commerce systems built for real-world scale and reliability.
+              </p>
+              <div className="poster-highlights">
+                <span>Business Websites</span> • <span>E-Commerce</span> • <span>Web Applications</span>
+              </div>
+              <div className="mt-6">
+                <Link to="/services" className="btn btn-primary btn-sm">
+                  <span>Explore Engineering Services</span>
+                  <ArrowRight size={15} />
+                </Link>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
+
+      {posterOpen && createPortal(
+        <div className="modal-lightbox-backdrop" onClick={() => setPosterOpen(false)}>
+          <div
+            className="modal-lightbox-content"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Goldman Tech PLC Brand Showcase"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              type="button"
+              className="modal-close-button"
+              onClick={() => setPosterOpen(false)}
+              aria-label="Close poster preview"
+            >
+              <X size={24} />
+            </button>
+            <div className="modal-image-wrapper">
+              <img
+                src={`${import.meta.env.BASE_URL}images/goldman-brand-poster.jpg`}
+                alt="Goldman Tech PLC — Worku Fikadu Brand Poster"
+                className="modal-cert-full"
+              />
+            </div>
+            <div className="modal-caption-bar">
+              <h4>Goldman Tech PLC — Build · Solve · Lead</h4>
+              <p>Worku Fikadu · Software Developer &amp; Technical Team Leader</p>
+              <p className="modal-sub-desc">Turning ideas into modern, responsive, and impactful business websites, e-commerce platforms, and custom web applications.</p>
+            </div>
+          </div>
+        </div>,
+        document.body
+      )}
     </section>
   );
 }

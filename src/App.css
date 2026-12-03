@@ -442,6 +442,49 @@
   gap: 1.5rem;
 }
 
+.about-portrait-card {
+  padding: 0.75rem;
+  overflow: hidden;
+}
+
+.about-portrait-frame {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #0f172a;
+}
+
+.about-portrait-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.about-portrait-card:hover .about-portrait-img {
+  transform: scale(1.03);
+}
+
+.about-portrait-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  background: rgba(10, 14, 23, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #f8fafc;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
 .card-icon-title {
   display: flex;
   align-items: center;
@@ -686,6 +729,17 @@
   color: var(--text-muted);
   font-size: 0.9rem;
   line-height: 1.5;
+}
+
+.leadership-brand-poster-box {
+  aspect-ratio: 3 / 4;
+  max-height: 460px;
+  margin: 0 auto;
+}
+
+.leadership-brand-poster-img {
+  object-fit: cover;
+  object-position: top center;
 }
 
 /* --------------------------------------------------

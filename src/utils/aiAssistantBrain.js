@@ -281,7 +281,7 @@ export function generateAiResponse(rawQuestion) {
       recommendation: `Ready to bring Worku onto your team or project? Reach out directly by phone, email, or the Contact page.`,
       route: { label: 'Contact Worku', path: '/contact' },
       showContactActions: true,
-      followUps: ['Goldman Tech Leadership', 'Certificates (5)', 'Pricing & Timeline']
+      followUps: ['Goldman Tech Leadership', 'Certificates (12)', 'Pricing & Timeline']
     };
   }
 
@@ -317,7 +317,10 @@ export function generateAiResponse(rawQuestion) {
     certificates: scoreTerms(q, [
       ['certificate', 5], ['cert', 4], ['award', 5], ['honor', 5], ['hackathon', 5],
       ['ideeza', 5], ['bruh', 5], ['yai', 5], ['yeeap', 5], ['innolearn', 5], ['florida', 4],
-      ['amansisa', 4], ['achievement', 4]
+      ['amansisa', 4], ['achievement', 4], ['cursor', 5], ['udacity', 5], ['nanodegree', 5],
+      ['azure', 4], ['keda', 5], ['prompt engineering', 5], ['navt', 5], ['ehrc', 5],
+      ['human rights', 5], ['ict4da', 5], ['ieee', 5], ['reviewer', 4], ['ethio telecom', 5],
+      ['ctf', 5], ['capture the flag', 5], ['cyber security', 4]
     ])
   };
 
@@ -373,7 +376,7 @@ export function generateAiResponse(rawQuestion) {
       recommendation: `Interested in Worku's academic research, internships, or graduate engineering roles? Reach out to him directly!`,
       route: { label: 'View About & Education', path: '/about' },
       showContactActions: true,
-      followUps: ['Skills & Tech Stack', 'Certificates (5)', 'About Worku']
+      followUps: ['Skills & Tech Stack', 'Certificates (12)', 'About Worku']
     };
   }
 
@@ -424,7 +427,7 @@ export function generateAiResponse(rawQuestion) {
       recommendation: `Need a developer proficient across this stack? Contact Worku directly to discuss your technical requirements.`,
       route: { label: 'View Skills Page', path: '/skills' },
       showContactActions: true,
-      followUps: ['Featured Projects', 'All 8 Services', 'Certificates (5)']
+      followUps: ['Featured Projects', 'All 8 Services', 'Certificates (12)']
     };
   }
 

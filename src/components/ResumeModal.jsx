@@ -142,10 +142,17 @@ export default function ResumeModal() {
               <div className="resume-section-block">
                 <h3 className="resume-sec-title">Verified Honors & Certifications</h3>
                 <ul className="resume-certs-list">
+                  <li><strong>Android Developer Fundamentals (Nanodegree):</strong> Udacity (Part of Accenture), July 2025.</li>
                   <li><strong>Bruh-Ethiopia Innovative Business Idea (IBI) 2025:</strong> MoLS, EDI & SNV LIWAY Bootcamp.</li>
                   <li><strong>Certificate of Mastery in Advanced Full-Stack Development:</strong> YAI Software Technologies.</li>
                   <li><strong>3rd Place - IDEEZA Cohort 7 Hackathon:</strong> Nationally recognized product engineering (Nov 2026).</li>
+                  <li><strong>Cursor Hackathon Jimma:</strong> Certificate of Participation, Jimma University (Nov 2026).</li>
                   <li><strong>Foundations of Artificial Intelligence (6-Week Training):</strong> InnoLearn Systems & Florida University Southeast.</li>
+                  <li><strong>Mastering AI with Effective Prompt Engineering:</strong> NAVT (Gov. of Nepal) & ING Impact (Nov 2026).</li>
+                  <li><strong>AI-200: Azure AI Cloud Solutions (Container Apps & KEDA Scaling):</strong> Cloud Completion Cert #629724 (Nov 2026).</li>
+                  <li><strong>Capture the Flag (CTF) Hacking Competition:</strong> Ethio Telecom — 6th Cyber Security Awareness Month (Nov 2026).</li>
+                  <li><strong>Peer Reviewer Appreciation (5 Papers):</strong> 8th Int&apos;l Conference on ICT for Development for Africa (ICT4DA-2026, IEEE).</li>
+                  <li><strong>Youth Training on Human Rights &amp; Transitional Justice:</strong> Ethiopian Human Rights Commission (EHRC), Oct 2026.</li>
                   <li><strong>Certificate of Appreciation:</strong> Jimma City Administration - Bosa Addis Kebele ICT Digitization.</li>
                 </ul>
               </div>

@@ -25,7 +25,17 @@ export default function Certificates() {
     };
   }, [selectedCert]);
 
-  const categories = ['All', 'Full-Stack Development', 'Innovation & Entrepreneurship', 'Artificial Intelligence', 'Hackathon & Honors', 'Public Sector Impact & ICT'];
+  const categories = [
+    'All',
+    'Full-Stack Development',
+    'Mobile Development',
+    'Artificial Intelligence',
+    'Cybersecurity',
+    'Hackathon & Honors',
+    'Academic & Research',
+    'Innovation & Entrepreneurship',
+    'Public Sector Impact & ICT'
+  ];
 
   const filteredCertificates = activeFilter === 'All'
     ? personalData.certificates

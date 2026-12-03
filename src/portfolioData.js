@@ -450,10 +450,83 @@ export const personalData = {
       description: "High recognition for outstanding leadership in public ICT digitization, community database harmonization, and National ID integration.",
       image: `${import.meta.env.BASE_URL}images/cert-bosa-addis-ict.jpg`,
       category: "Public Sector Impact & ICT"
+    },
+    {
+      id: "cursor-hackathon-jimma",
+      title: "Cursor Hackathon Jimma — Certificate of Participation",
+      issuer: "Cursor & Jimma University Tech Community (MLT · SPEC · Tibeb Events)",
+      date: "November 21 - 22, 2026",
+      description: "Awarded for participating in the Cursor Hackathon Jimma held at Jimma University, Jimma, Ethiopia — engineering rapid AI-powered software prototypes.",
+      image: `${import.meta.env.BASE_URL}images/cert-cursor-hackathon-jimma.jpg`,
+      category: "Hackathon & Honors"
+    },
+    {
+      id: "navt-prompt-engineering",
+      title: "Mastering AI with Effective Prompt Engineering",
+      issuer: "National Academy of Vocational Training (NAVT), Gov. of Nepal · ING Impact & Brainy",
+      date: "November 17, 2026",
+      description: "Certificate of Attendance for the AI-Enabled training covering structured prompt engineering, ethical AI verification, document drafting, and multimedia workflows.",
+      image: `${import.meta.env.BASE_URL}images/cert-navt-prompt-engineering.jpg`,
+      category: "Artificial Intelligence"
+    },
+    {
+      id: "azure-ai-200-keda",
+      title: "AI-200: Azure AI Cloud Solutions — Container Apps, Revisions & KEDA Scaling",
+      issuer: "Azure AI Cloud Solutions Training (Certificate #629724)",
+      date: "November 17, 2026",
+      description: "Certificate of Completion (1 hr 17 m) focused on cloud-native Azure Container Apps Environments, revision management, and KEDA event-driven autoscaling.",
+      image: `${import.meta.env.BASE_URL}images/cert-azure-ai-200-keda.jpg`,
+      category: "Artificial Intelligence"
+    },
+    {
+      id: "udacity-android-fundamentals",
+      title: "Android Developer Fundamentals (Verified Nanodegree Completion)",
+      issuer: "Udacity (Part of Accenture)",
+      date: "July 3, 2025",
+      description: "Verified Nanodegree Program completion confirming foundational Android mobile application engineering, lifecycle architecture, and UI development.",
+      image: `${import.meta.env.BASE_URL}images/cert-udacity-android-fundamentals.jpg`,
+      category: "Mobile Development"
+    },
+    {
+      id: "ehrc-human-rights",
+      title: "Youth Training on Human Rights & Transitional Justice",
+      issuer: "Ethiopian Human Rights Commission (EHRC) · EU, GIZ & atingi",
+      date: "October 23, 2026",
+      description: "Certificate of Completion for completing 6 hours of online training on Human Rights and Transitional Justice, signed by Dr. Mekdes Tadele, Director of Human Rights Education.",
+      image: `${import.meta.env.BASE_URL}images/cert-ehrc-human-rights.jpg`,
+      category: "Public Sector Impact & ICT"
+    },
+    {
+      id: "ict4da-2026-reviewer",
+      title: "Peer Reviewer Appreciation — 8th Int'l Conference ICT4DA-2026",
+      issuer: "ICT4D Research Center · IEEE Ethiopia & Africa Council · Univ. of Turku · Malmö Univ.",
+      date: "2026",
+      description: "Certificate of Appreciation recognizing dedicated academic service as a peer reviewer of 5 research papers for the 8th International Conference on ICT for Development for Africa (ICT4DA-2026).",
+      image: `${import.meta.env.BASE_URL}images/cert-ict4da-2026-reviewer.jpg`,
+      category: "Academic & Research"
+    },
+    {
+      id: "ethio-telecom-ctf",
+      title: "Capture the Flag (CTF) Hacking Competition — 6th Cyber Security Awareness Month",
+      issuer: "Ethio Telecom (Signed by Deputy CEO, Technology & Operations)",
+      date: "November 3, 2026",
+      description: "Certificate of Recognition for active participation in Ethio Telecom's national Capture the Flag (CTF) cybersecurity hacking competition during the 6th Cyber Security Awareness Month 2026.",
+      image: `${import.meta.env.BASE_URL}images/cert-ethio-telecom-ctf.jpg`,
+      category: "Cybersecurity"
     }
   ],
 
   mediaShowcase: [
+    {
+      title: "Executive Portrait",
+      subtitle: "Worku Fikadu — Software Developer & Technical Team Leader",
+      image: `${import.meta.env.BASE_URL}images/worku-executive-portrait.jpg`
+    },
+    {
+      title: "Goldman Tech PLC Brand Showcase",
+      subtitle: "Build · Solve · Lead — Modern, responsive web & e-commerce applications",
+      image: `${import.meta.env.BASE_URL}images/goldman-brand-poster.jpg`
+    },
     {
       title: "Goldman Tech PLC Leadership",
       subtitle: "Technical Team Leader directing development sprints",
