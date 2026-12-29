@@ -16,7 +16,7 @@ export default function CommandPalette() {
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
   const navigate = useNavigate();
-  const { setLang, t } = useLanguage();
+  const { setLang } = useLanguage();
 
   const commands = useMemo(() => [
     { title: 'Go to Home', section: 'Navigation', icon: <Home size={16} />, action: () => { navigate('/'); setOpen(false); } },
@@ -112,16 +112,15 @@ export default function CommandPalette() {
 
   return (
     <>
-      {/* Search Bar pill indicator in Navbar */}
+      {/* Compact Search Trigger in Navbar */}
       <button
         type="button"
         className="cmd-palette-pill"
         onClick={openPalette}
-        title="Open Command Palette (Ctrl + K)"
+        title="Quick Search & Commands (Ctrl + K)"
         aria-label="Open Command Palette"
       >
         <Search size={14} />
-        <span className="cmd-pill-text">{t.nav.search}</span>
         <kbd className="cmd-pill-kbd">Ctrl K</kbd>
       </button>
 

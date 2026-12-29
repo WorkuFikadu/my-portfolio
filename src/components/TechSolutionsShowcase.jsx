@@ -18,67 +18,67 @@ const architectureLayers = [
   {
     id: 'client',
     number: '01',
-    name: 'Client & Cross-Platform Tier',
+    name: 'Client, Mobile & Edge UI Tier',
     icon: Smartphone,
-    tag: 'Web & Mobile UX',
+    tag: 'React 19 · Mobile',
     color: '#38bdf8',
     glow: 'rgba(56, 189, 248, 0.4)',
-    summary: 'Responsive PWAs, iOS & Android Mobile Apps built with React & Flutter for lightning-fast user interactions.',
-    technologies: ['React 19', 'Flutter / Dart', 'Progressive Web App (PWA)', 'Tailwind / Modern CSS', 'State Management'],
-    metrics: { latency: '16ms', availability: '99.98%', protocols: 'HTTPS / WSS' },
-    deliverables: ['Custom Mobile Apps', 'Business Portals', 'Cross-Platform Dashboards']
+    summary: 'Code-split React 19 & Next.js web apps, Progressive Web Apps (PWA), and native/cross-platform mobile experiences built with Flutter and Kotlin Jetpack Compose.',
+    technologies: ['React 19 + TypeScript', 'Next.js App Router', 'Flutter / Material 3', 'Kotlin Jetpack Compose', 'PWA Service Workers'],
+    metrics: { latency: '14ms', availability: '99.99%', protocols: 'HTTP/3 · WSS' },
+    deliverables: ['Cross-Platform Mobile Apps', 'SSR & Edge Web Portals', 'Offline-First PWAs']
   },
   {
     id: 'api',
     number: '02',
-    name: 'API Gateway & Microservices',
+    name: 'Edge API Gateway & Microservices',
     icon: Server,
-    tag: 'Traffic & Routing',
+    tag: 'Serverless · APIs',
     color: '#818cf8',
     glow: 'rgba(129, 140, 248, 0.4)',
-    summary: 'High-throughput orchestration hub with automated rate limiting, authentication headers, and WebSocket streaming.',
-    technologies: ['Node.js & Express', 'RESTful Endpoints', 'GraphQL Querying', 'WebSockets Streaming', 'API Rate Limiting'],
-    metrics: { latency: '12ms', availability: '99.99%', protocols: 'JSON / GraphQL / gRPC' },
-    deliverables: ['Secure API Integrations', 'Payment Gateways', 'Third-Party Connectors']
+    summary: 'Low-latency serverless functions and microservice gateways featuring schema validation, rate limiting, GraphQL, and real-time WebSocket streams.',
+    technologies: ['Node.js & Express', 'Vercel Edge & Serverless', 'GraphQL & REST APIs', 'WebSockets Streaming', 'Rate Limiting & Idempotency'],
+    metrics: { latency: '11ms', availability: '99.99%', protocols: 'JSON / GraphQL / gRPC' },
+    deliverables: ['Telebirr / CBE Payment APIs', 'Fayda Digital ID Connectors', 'Real-Time Notification Hubs']
   },
   {
     id: 'enterprise',
     number: '03',
-    name: 'Enterprise Solutions Engine',
+    name: 'AI Agents & Enterprise Logic Engine',
     icon: Cpu,
-    tag: 'Core Business Logic',
+    tag: 'AI · ERP Core',
     color: '#f59e0b',
     glow: 'rgba(245, 158, 11, 0.4)',
-    summary: 'Goldman Tech PLC standard enterprise automation: custom ERP workflows, E-Commerce transactions, and event queues.',
-    technologies: ['Custom ERP Logic', 'E-Commerce Engines', 'Inventory & Ledger Automation', 'Role-Based Access Control', 'Async Worker Queues'],
-    metrics: { latency: '24ms', availability: '99.95%', protocols: 'Enterprise Pub/Sub' },
-    deliverables: ['ERP System Deployment', 'E-Commerce Portals', 'Operational Automation']
+    summary: 'Intelligent LLM/Gemini workflows paired with Goldman Tech PLC enterprise automation—custom ERP modules, E-Commerce engines, and event-driven queues.',
+    technologies: ['Gemini & OpenAI LLM APIs', 'Prompt Engineering & RAG', 'Custom ERP & Inventory', 'E-Commerce Checkouts', 'Event-Driven Queues'],
+    metrics: { latency: '22ms', availability: '99.96%', protocols: 'LLM / Pub-Sub' },
+    deliverables: ['AI Assistants & Copilots', 'Enterprise ERP Systems', 'Omnichannel E-Commerce']
   },
   {
     id: 'data',
     number: '04',
-    name: 'Resilient Cloud & Data Tier',
+    name: 'Cloud-Native Autoscaling & Data Tier',
     icon: Database,
-    tag: 'Persistence & Scale',
+    tag: 'KEDA · Cloud Data',
     color: '#10b981',
     glow: 'rgba(16, 185, 129, 0.4)',
-    summary: 'ACID-compliant relational and distributed document stores backed by in-memory caching and Docker CI/CD pipelines.',
-    technologies: ['PostgreSQL & MySQL', 'MongoDB Collections', 'Redis In-Memory Cache', 'Docker Containers', 'Automated CI/CD'],
-    metrics: { latency: '8ms', availability: '99.99%', protocols: 'SQL / Key-Value / Docker' },
-    deliverables: ['Database Architecture', 'Automated Backups', 'High-Speed Query Optimization']
+    summary: 'ACID-compliant relational and distributed document stores running alongside Redis caching, Docker containers, and KEDA event-driven autoscaling on Azure.',
+    technologies: ['Azure Container Apps & KEDA', 'PostgreSQL & MySQL (ACID)', 'MongoDB & Redis Cache', 'Docker Containers', 'GitHub Actions CI/CD'],
+    metrics: { latency: '7ms', availability: '99.99%', protocols: 'SQL / Redis / OCI' },
+    deliverables: ['Zero-Downtime Revisions', 'Autoscaling Cloud Workloads', 'ACID Ledger Architecture']
   },
   {
     id: 'security',
     number: '05',
     name: 'Zero-Trust Security Perimeter',
     icon: ShieldCheck,
-    tag: 'Threat Hardening',
+    tag: 'Zero-Trust · OWASP',
     color: '#ec4899',
     glow: 'rgba(236, 72, 153, 0.4)',
-    summary: 'Enterprise defense against attacks: OAuth 2.0 / JWT, AES-256 encryption, strict CSP headers, and sanitized inputs.',
-    technologies: ['OAuth 2.0 & JWT Auth', 'XSS & SQLi Sanitization', 'Strict CSP & Anti-Clickjack', 'AES-256 Data Encryption', 'Zero-Trust Verification'],
+    summary: 'Defense-in-depth engineering aligned with OWASP Top 10: OAuth 2.0 / JWT with MFA, AES-256 encryption, strict CSP headers, and sanitized inputs.',
+    technologies: ['OAuth 2.0, JWT & MFA', 'OWASP Top 10 Hardening', 'Strict CSP & Anti-Clickjack', 'AES-256 & TLS 1.3', 'RBAC & Audit Logs'],
     metrics: { latency: '<2ms', availability: '100%', protocols: 'TLS 1.3 / OAuth2' },
-    deliverables: ['Cybersecurity Audits', 'Vulnerability Hardening', 'Compliance Architecture']
+    deliverables: ['Cybersecurity & CTF Audits', 'XSS / SQLi Sanitization', 'Role-Based Access Control']
   }
 ];
 

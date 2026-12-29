@@ -28,7 +28,7 @@ function renderFormattedLine(text) {
 const INITIAL_MESSAGE = {
   sender: 'bot',
   paragraphs: [
-    `Hello! I'm **Worku Fikadu's AI Portfolio Assistant**. Ask me anything about Worku's background, all 9 engineering services, Goldman Tech PLC leadership, projects, skills, or 12 verified certifications.`,
+    `Hello! I'm **Worku Fikadu's AI Portfolio Assistant**. Ask me anything about Worku's background, all 9 engineering services, Goldman Tech PLC leadership, projects, skills, or 13 verified certifications.`,
     `You can also ask **out-of-the-box tech or project questions** — I'll answer and connect you directly with Worku!`
   ],
   followUps: [
@@ -36,7 +36,7 @@ const INITIAL_MESSAGE = {
     'All 9 Services',
     'Featured Projects',
     'Tech Stack & Skills',
-    'Certificates (12)',
+    'Certificates (13)',
     'Contact & Hire'
   ]
 };

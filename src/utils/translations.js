@@ -16,16 +16,19 @@ export const TRANSLATIONS = {
       Skills: 'Skills',
       Projects: 'Projects',
       Experience: 'Experience',
+      Insights: 'Insights',
+      Gallery: 'Gallery',
+      More: 'More',
       Contact: 'Contact',
       hireMe: 'Hire Me',
-      search: 'Search...'
+      search: 'Search'
     },
     hero: {
       available: 'Available for Full-Time, Lead & Freelance Roles',
       greetingPrefix: "Hi, I'm",
       bio: 'Passionate about building scalable, real-world systems and solving practical problems through technology. Graduate Candidate in Computer Science at Jimma University — architecting high-performance systems and elevating Ethiopia’s tech presence.',
       exploreProjects: 'Explore Projects',
-      certsBtn: 'Certificates & Awards (12)',
+      certsBtn: 'Certificates & Awards (13)',
       contactBtn: 'Contact Worku',
       estimatorBtn: 'Project Estimator',
       yearsCoding: 'Years of Coding',
@@ -161,16 +164,19 @@ export const TRANSLATIONS = {
       Skills: 'Dandeettii',
       Projects: 'Pirojektii',
       Experience: 'Muuxannoo',
+      Insights: 'Barreeffama',
+      Gallery: 'Suuraalee',
+      More: 'Dabalata',
       Contact: 'Quunnamaa',
       hireMe: 'Na Qacaraa',
-      search: 'Barbaadi...'
+      search: 'Barbaadi'
     },
     hero: {
       available: 'Hojii Guutuu, Hoggansa Teeknikaa fi Freelance’f Qophaa’aa',
       greetingPrefix: 'Akkam, Ani',
       bio: 'Sirnaalee teeknooloojii guddachuu danda’anii fi rakkoo qabatamaa hiikan ijaaruu irratti xiyyeeffadha. Yunivarsiitii Jimmaatti Kaadhimamaa Digirii Saayinsii Kompiitaraa fi Goldman Tech PLC keessatti Hoogganaa Garee Teeknikaa.',
       exploreProjects: 'Pirojektiiwwan Ilaali',
-      certsBtn: 'Ragaawwanii fi Badhaasa (12)',
+      certsBtn: 'Ragaawwanii fi Badhaasa (13)',
       contactBtn: 'Worku Quunnamaa',
       estimatorBtn: 'Tilmaama Pirojektii',
       yearsCoding: 'Waggaa Koodingii',
@@ -270,7 +276,7 @@ export const TRANSLATIONS = {
     },
     certificates: {
       badge: 'Ragaawwanii fi Badhaasota',
-      title: 'Ragaawwan Mirkanaa’an (12)',
+      title: 'Ragaawwan Mirkanaa’an (13)',
       subtitle: 'Ogummaa Full-Stack, Android, AI, Cloud, Nageenya Saayibarii (CTF), fi qorannoo IEEE irratti argame.',
       inspectBtn: 'Ragaa Ilaali',
       verifyBtn: 'Mirkaneessi'
@@ -306,16 +312,19 @@ export const TRANSLATIONS = {
       Skills: 'ክህሎቶች',
       Projects: 'ፕሮጀክቶች',
       Experience: 'ልምድ',
+      Insights: 'ጽሑፎች',
+      Gallery: 'ማዕከል',
+      More: 'ተጨማሪ',
       Contact: 'ያግኙኝ',
       hireMe: 'ይቅጠሩኝ',
-      search: 'ፈልግ...'
+      search: 'ፈልግ'
     },
     hero: {
       available: 'ለሙሉ ጊዜ፣ ለቴክኒክ መሪነት እና ለፍሪላንስ ዝግጁ ነኝ',
       greetingPrefix: 'ሰላም፣ እኔ',
       bio: 'ዘመናዊ፣ አስተማማኝ እና ተግባራዊ ችግሮችን የሚፈቱ የሶፍትዌር ስርዓቶችን በመገንባት ላይ እገኛለሁ። በጅማ ዩኒቨርሲቲ የኮምፒውተር ሳይንስ ተመራቂ እጩ እና በGoldman Tech PLC የቴክኒክ ቡድን መሪ።',
       exploreProjects: 'ፕሮጀክቶችን ይመልከቱ',
-      certsBtn: 'የምስክር ወረቀቶች (12)',
+      certsBtn: 'የምስክር ወረቀቶች (13)',
       contactBtn: 'ወርቁን ያግኙ',
       estimatorBtn: 'የፕሮጀክት ግምት',
       yearsCoding: 'የልምድ ዓመታት',
@@ -415,7 +424,7 @@ export const TRANSLATIONS = {
     },
     certificates: {
       badge: 'ሽልማቶች እና የምስክር ወረቀቶች',
-      title: 'የተረጋገጡ የምስክር ወረቀቶች (12)',
+      title: 'የተረጋገጡ የምስክር ወረቀቶች (13)',
       subtitle: 'በFull-Stack፣ Android፣ AI፣ Azure Cloud፣ Cybersecurity CTF እና የIEEE ጥናት ግምገማ የተገኙ እውቅናዎች።',
       inspectBtn: 'ሰርተፍኬቱን ይመልከቱ',
       verifyBtn: 'ኦፊሴላዊ ማረጋገጫ'
@@ -451,16 +460,19 @@ export const TRANSLATIONS = {
       Skills: 'المهارات',
       Projects: 'المشاريع',
       Experience: 'الخبرة',
+      Insights: 'مقالات',
+      Gallery: 'المعرض',
+      More: 'المزيد',
       Contact: 'تواصل معي',
       hireMe: 'وظفني',
-      search: 'بحث...'
+      search: 'بحث'
     },
     hero: {
       available: 'متاح للعمل بدوام كامل، القيادة التقنية، والمشاريع الحرة',
       greetingPrefix: 'مرحباً، أنا',
       bio: 'شغوف ببناء أنظمة برمجية قابلة للتوسع وحل المشكلات العملية بالتكنولوجيا. مرشح تخرج في علوم الحاسوب بجامعة جيما وقائد الفريق التقني في Goldman Tech PLC.',
       exploreProjects: 'استكشف المشاريع',
-      certsBtn: 'الشهادات والجوائز (12)',
+      certsBtn: 'الشهادات والجوائز (13)',
       contactBtn: 'تواصل مع وركو',
       estimatorBtn: 'تقدير المشروع',
       yearsCoding: 'سنوات البرمجة',
@@ -560,7 +572,7 @@ export const TRANSLATIONS = {
     },
     certificates: {
       badge: 'الأوسمة والشهادات المعتمدة',
-      title: 'الشهادات والإنجازات الموثقة (12)',
+      title: 'الشهادات والإنجازات الموثقة (13)',
       subtitle: 'اعتمادات مهنية وأكاديمية في تطوير الويب، تطبيقات أندرويد، الذكاء الاصطناعي، السحابة، الأمن السيبراني، والتحكيم البحثي IEEE.',
       inspectBtn: 'عرض الشهادة',
       verifyBtn: 'تحقق رسمي'

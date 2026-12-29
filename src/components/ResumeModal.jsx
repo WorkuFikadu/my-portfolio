@@ -162,11 +162,11 @@ export default function ResumeModal() {
               <div className="resume-section-block">
                 <h3 className="resume-sec-title">Technical Expertise</h3>
                 <div className="resume-skills-grid">
-                  <div><strong>Programming:</strong> JavaScript (ES6+), Python, Java, Kotlin, Dart, C++</div>
-                  <div><strong>Full-Stack:</strong> React.js, Next.js, Node.js, Express.js, PHP, HTML5, CSS3</div>
-                  <div><strong>Mobile:</strong> Flutter (Dart), React Native, Jetpack Compose, Android SDK</div>
-                  <div><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB, Firebase</div>
-                  <div><strong>Systems &amp; Security:</strong> RESTful APIs, JWT Auth, Microservices, Git, Agile/Scrum</div>
+                  <div><strong>Programming:</strong> TypeScript, JavaScript (ES2025+), Python, Kotlin, Java, Dart, C++</div>
+                  <div><strong>Full-Stack &amp; Edge:</strong> React 19, Next.js (App Router), Node.js, Express, Vite 8, Tailwind CSS, GraphQL</div>
+                  <div><strong>Mobile:</strong> Flutter (Dart / Material 3), Kotlin (Jetpack Compose), React Native, Android SDK</div>
+                  <div><strong>Databases &amp; Cache:</strong> PostgreSQL, MySQL, MongoDB, Redis, Firebase</div>
+                  <div><strong>AI, Cloud &amp; Security:</strong> Gemini / LLM Prompt Engineering, Azure Container Apps &amp; KEDA, Docker, OAuth 2.0 / OWASP Zero-Trust</div>
                 </div>
               </div>
 
@@ -223,6 +223,7 @@ export default function ResumeModal() {
                   <li><strong>AI-200: Azure AI Cloud Solutions (Container Apps &amp; KEDA Scaling):</strong> Cloud Completion Cert #629724 (Nov 2026).</li>
                   <li><strong>Capture the Flag (CTF) Hacking Competition:</strong> Ethio Telecom — 6th Cyber Security Awareness Month (Nov 2026).</li>
                   <li><strong>Peer Reviewer Appreciation (5 Papers):</strong> 8th Int&apos;l Conference on ICT for Development for Africa (ICT4DA-2026, IEEE).</li>
+                  <li><strong>3rd Africa Youth Forum 2026:</strong> Certificate of Participation, Adwa Victory Memorial Museum, Addis Ababa (Dec 2026).</li>
                   <li><strong>Youth Training on Human Rights &amp; Transitional Justice:</strong> Ethiopian Human Rights Commission (EHRC), Oct 2026.</li>
                   <li><strong>Certificate of Appreciation:</strong> Jimma City Administration - Bosa Addis Kebele ICT Digitization.</li>
                 </ul>

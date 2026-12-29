@@ -22,7 +22,7 @@
       "icons": [{ "src": "./app-icon.jpg", "sizes": "512x512" }]
     },
     {
-      "name": "12 Verified Certificates",
+      "name": "13 Verified Certificates",
       "short_name": "Certificates",
       "url": "./#/certificates",
       "icons": [{ "src": "./app-icon.jpg", "sizes": "512x512" }]

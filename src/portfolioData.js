@@ -99,13 +99,13 @@ export const personalData = {
     },
     {
       id: "tech-consultancy",
-      title: "Tech Solutions & Business Consultancy",
+      title: "Tech Solutions, AI & Cloud Consultancy",
       category: "Consultancy & Strategy",
-      description: "Strategic technology advising for startups and established businesses: helping companies choose the right tech stack, modernize legacy software, and optimize development ROI.",
+      description: "Strategic technology advising for startups and enterprises: AI/LLM workflows, modern stack architecture, legacy modernization, and cloud-native autoscaling.",
       deliverables: [
-        "Digital transformation roadmaps for traditional businesses",
-        "Startup MVP scoping, architecture blueprints & cost optimization",
-        "Cloud migration (AWS, Vercel, Firebase) & DevOps setup",
+        "AI/LLM integration & structured prompt engineering workflows",
+        "Startup MVP scoping, TypeScript blueprints & cost optimization",
+        "Cloud-native deployment (Azure Container Apps, KEDA, Docker, Vercel)",
         "Engineering team workflow audits & Agile/Scrum best practices"
       ],
       icon: "Briefcase"
@@ -114,12 +114,12 @@ export const personalData = {
       id: "fullstack-web",
       title: "Full-Stack Web Development",
       category: "Software Engineering",
-      description: "End-to-end web applications engineered with React.js, Next.js, Node.js, and Express. Delivering responsive user experiences, secure authentication, and robust server APIs.",
+      description: "End-to-end web applications engineered with React 19, Next.js App Router, TypeScript, Node.js, and serverless edge APIs for maximum speed and security.",
       deliverables: [
-        "Interactive SPA & SSR web apps",
-        "Secure RESTful APIs & Microservices",
-        "Modern CSS3, Animations & Glassmorphism UI",
-        "State management (Redux, Context API)"
+        "Interactive React 19 SPAs & Next.js SSR apps",
+        "Type-safe RESTful, GraphQL & Serverless APIs",
+        "Modern CSS3, Tailwind, Animations & Glassmorphism UI",
+        "Code-split PWA builds with offline Service Workers"
       ],
       icon: "Globe"
     },
@@ -200,33 +200,33 @@ export const personalData = {
 
   skills: {
     languages: [
-      { name: "JavaScript / ES6+", level: 90 },
-      { name: "Python", level: 85 },
-      { name: "Java", level: 75 },
-      { name: "C++ / Dart", level: 70 }
+      { name: "TypeScript / JavaScript (ES2025+)", level: 92 },
+      { name: "Python (AI & Automation)", level: 86 },
+      { name: "Kotlin & Java", level: 80 },
+      { name: "Dart / C++", level: 76 }
     ],
     fullstack: [
-      "React.js (Hooks, Context, Redux)",
-      "Node.js & Express.js",
-      "Next.js",
-      "Semantic HTML5",
-      "Modern CSS3 (Flexbox, Grid, Animations)",
-      "RESTful API Architecture"
+      "React 19 (Hooks, Concurrent UI, Context)",
+      "Next.js (App Router, SSR & Edge Middleware)",
+      "Node.js, Express & Serverless Functions",
+      "TypeScript & Vite 8 Module Bundling",
+      "Tailwind CSS & Modern CSS3 (Grid, Animations)",
+      "RESTful APIs, GraphQL & WebSockets"
     ],
     mobileAndDatabase: [
-      "Flutter (Dart)",
-      "React Native",
-      "MongoDB (NoSQL, Aggregations)",
-      "MySQL (Relational Schema Design)",
-      "PostgreSQL",
-      "Firebase"
+      "Flutter (Dart) & Material 3",
+      "Kotlin (Jetpack Compose) & Android SDK",
+      "React Native (Cross-Platform Mobile)",
+      "PostgreSQL & MySQL (ACID Transactions)",
+      "MongoDB & Redis In-Memory Cache",
+      "Firebase & Cloud Object Storage"
     ],
     toolsAndWorkflow: [
-      "Git & GitHub Version Control",
-      "System Architecture & Distributed Design",
-      "VS Code & Advanced Debugging",
-      "Agile & Sprint Leadership",
-      "Authentication & JWT Security"
+      "Generative AI, LLMs & Prompt Engineering",
+      "Azure Container Apps, Docker & KEDA Scaling",
+      "Vercel Edge, GitHub Actions & CI/CD",
+      "Zero-Trust Auth (OAuth 2.0, JWT, OWASP)",
+      "Git, Agile Sprints & Technical Leadership"
     ]
   },
 
@@ -517,6 +517,15 @@ export const personalData = {
       description: "Certificate of Recognition for active participation in Ethio Telecom's national Capture the Flag (CTF) cybersecurity hacking competition during the 6th Cyber Security Awareness Month 2026.",
       image: `${import.meta.env.BASE_URL}images/cert-ethio-telecom-ctf.jpg`,
       category: "Cybersecurity"
+    },
+    {
+      id: "africa-youth-forum-2026",
+      title: "3rd Africa Youth Forum 2026 — Certificate of Participation",
+      issuer: "Africa Youth Forum (Signed by Biruk Aschalew, Executive Director)",
+      date: "December 17 - 18, 2026",
+      description: "Certificate of Participation recognizing active participation and valuable contribution to the 3rd Africa Youth Forum 2026 held at the Adwa Victory Memorial Museum, Addis Ababa, Ethiopia.",
+      image: `${import.meta.env.BASE_URL}images/cert-africa-youth-forum-2026.jpg`,
+      category: "Leadership & Youth Forums"
     }
   ],
 

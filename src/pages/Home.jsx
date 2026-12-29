@@ -134,20 +134,21 @@ export default function Home() {
                 <span className="dot yellow"></span>
                 <span className="dot green"></span>
               </div>
-              <span className="terminal-title">worku-fikadu.ts — Goldman Tech PLC Architecture</span>
+              <span className="terminal-title">worku-fikadu.ts — Goldman Tech PLC Architecture (2026)</span>
             </div>
             <div className="terminal-body">
               <pre><code>{`const developer = {
   name: 'Worku Fikadu',
-  role: 'Full-Stack Developer & Technical Team Leader',
+  role: 'Full-Stack & AI Systems Developer · Technical Lead',
   company: 'Goldman Tech PLC',
   university: 'Jimma University (CS BSc 2027)',
   languages: ['Afan Oromo (Native)', 'Amharic', 'English', 'Arabic'],
-  stack: ['React.js', 'Node.js', 'Express', 'MongoDB', 'MySQL', 'Flutter', 'Next.js'],
-  mission: "Revolutionizing Ethiopia's digital economy through scalable systems"
+  stack: ['TypeScript', 'React 19', 'Next.js', 'Node.js', 'Flutter', 'Kotlin', 'PostgreSQL', 'Redis'],
+  cloudAndAi: ['Azure Container Apps & KEDA', 'Docker', 'Vercel Edge', 'Gemini / LLM APIs'],
+  mission: "Revolutionizing Ethiopia's digital economy through resilient, intelligent software"
 };
 
-console.log('🚀 Ready to build impactful software together.');`}</code></pre>
+console.log('🚀 Ready to engineer modern, scalable software.');`}</code></pre>
             </div>
           </div>
         </div>

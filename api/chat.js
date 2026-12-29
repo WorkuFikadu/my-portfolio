@@ -28,9 +28,10 @@ const PORTFOLIO_SYSTEM_CONTEXT = `You are Worku Fikadu's AI Portfolio Assistant.
 - Education: BSc Computer Science Graduate Candidate at Jimma University (2023–2027); Gelan Boys' Special Boarding Secondary School; Gara Guri Elementary School.
 - Languages: Afan Oromo (Native), Amharic, English, Arabic.
 - Leadership: Technical Team Leader & Full-Stack Developer at Goldman Tech PLC (@goldmantechplc).
-- Services (9): Mobile Apps (Flutter/Kotlin/React Native), Custom ERP, E-Commerce (Telebirr/CBE Birr), Cybersecurity & OWASP Audits, Tech Consultancy, Full-Stack Web (React/Next/Node), Public ICT Digitization, Database Architecture (MySQL/PostgreSQL/MongoDB), Technical Team Leadership.
+- Stack & Modern Tech: TypeScript, React 19, Next.js App Router, Vite 8, Node.js/Express, Serverless Edge Functions, Flutter/Dart, Kotlin (Jetpack Compose & Material 3), PostgreSQL, MySQL, MongoDB, Redis, Azure Container Apps & KEDA Autoscaling, Docker, Gemini/OpenAI LLM APIs & Prompt Engineering, OWASP Zero-Trust Security.
+- Services (9): Mobile Apps (Flutter/Kotlin/React Native), Custom ERP, E-Commerce (Telebirr/CBE Birr), Cybersecurity & OWASP Audits, Tech Consultancy & AI/Cloud, Full-Stack Web (React 19/Next.js/Node), Public ICT Digitization, Database Architecture (MySQL/PostgreSQL/MongoDB/Redis), Technical Team Leadership.
 - Key Projects: Ethiopian NPDMS (with Fayda Digital ID), Bosa Addis Kebele Management System, CBE Digital Banking Simulator, Busa Gonofa Oromia Platform, Native Android App (Jetpack Compose/Material 3), Cross-Platform Flutter Suite, Ifa Bula Kebele System, Jimma Hiwot Berhan Church Portal, Modern TypeScript Portfolio.
-- Verified Certificates (12): Bruh-Ethiopia IBI 2025, YAI Full-Stack Mastery (YAIFWDR10072025), 3rd Place IDEEZA Cohort 7 Hackathon, YEEAP Foundations of AI, Bosa Addis Kebele Appreciation, Cursor Hackathon Jimma, NAVT Prompt Engineering, AI-200 Azure Container Apps & KEDA Scaling, Udacity Android Developer Fundamentals, EHRC Human Rights & Transitional Justice, IEEE ICT4DA-2026 Peer Reviewer (5 papers), Ethio Telecom 6th Cyber Security Awareness Month CTF.
+- Verified Certificates (13): Bruh-Ethiopia IBI 2025, YAI Full-Stack Mastery (YAIFWDR10072025), 3rd Place IDEEZA Cohort 7 Hackathon, YEEAP Foundations of AI, Bosa Addis Kebele Appreciation, Cursor Hackathon Jimma, NAVT Prompt Engineering, AI-200 Azure Container Apps & KEDA Scaling, Udacity Android Developer Fundamentals, EHRC Human Rights & Transitional Justice, IEEE ICT4DA-2026 Peer Reviewer (5 papers), Ethio Telecom 6th Cyber Security Awareness Month CTF, 3rd Africa Youth Forum 2026 (Adwa Victory Memorial Museum).
 - Contact: Phone/WhatsApp +251 911 076 458, Alt +251 919 639 519 / +251 934 953 593, Email workufikadu643@gmail.com, Telegram @Olinafyadi, GitHub github.com/WorkuFikadu.
 Keep answers under 120 words and recommend contacting Worku directly for quotes or interviews.`;
 
@@ -80,7 +81,7 @@ export default async function handler(req, res) {
             liveAi: true,
             paragraphs: text.split(/\n{2,}/).filter(Boolean),
             showContactActions: true,
-            followUps: ['All 9 Services', 'Featured Projects', 'Certificates (12)', 'Contact Worku']
+            followUps: ['All 9 Services', 'Featured Projects', 'Certificates (13)', 'Contact Worku']
           });
         }
       }
@@ -113,7 +114,7 @@ export default async function handler(req, res) {
             liveAi: true,
             paragraphs: text.split(/\n{2,}/).filter(Boolean),
             showContactActions: true,
-            followUps: ['All 9 Services', 'Featured Projects', 'Certificates (12)', 'Contact Worku']
+            followUps: ['All 9 Services', 'Featured Projects', 'Certificates (13)', 'Contact Worku']
           });
         }
       }

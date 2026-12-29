@@ -38,8 +38,8 @@ export default function ParticleBackground() {
     window.addEventListener('mousemove', handleMouseMove);
     window.addEventListener('mouseleave', handleMouseLeave);
 
-    // Tech tokens that drift in the background
-    const techTokens = ['{ }', '</>', '01', 'λ', '⚡', 'API', 'SQL', 'AI', 'GIT', 'ERP', 'PWA'];
+    // Modern engineering tokens that drift in the background
+    const techTokens = ['{ }', '</>', 'TS', 'AI', 'LLM', 'K8S', 'API', 'SQL', 'PWA', '⚡', 'λ', '01'];
     const floatingTokens = [];
     const tokenCount = Math.min(Math.floor(window.innerWidth / 120), 14);
 

@@ -36,6 +36,7 @@ export default function Certificates() {
     'Hackathon & Honors',
     'Academic & Research',
     'Innovation & Entrepreneurship',
+    'Leadership & Youth Forums',
     'Public Sector Impact & ICT'
   ];
 

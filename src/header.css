@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ULTRA-MODERN FLOATING DOCK HEADER (EXECUTIVE SILICON-VALLEY GRADE)
+   SIMPLIFIED FLOATING DOCK HEADER (EXECUTIVE SILICON-VALLEY GRADE)
    ========================================================================== */
 
 /* 1. Floating Dock Container */
@@ -24,9 +24,9 @@
 .navbar-dock-inner {
   pointer-events: auto;
   width: 100%;
-  max-width: 1380px;
-  height: 62px;
-  background: rgba(11, 17, 32, 0.8);
+  max-width: 1180px;
+  height: 60px;
+  background: rgba(11, 17, 32, 0.82);
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -38,14 +38,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.65rem;
-  padding: 0.4rem 0.7rem 0.4rem 0.9rem;
+  gap: 0.75rem;
+  padding: 0.35rem 0.65rem 0.35rem 0.85rem;
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, height 0.25s ease;
 }
 
 .navbar-dock-wrapper.is-scrolled .navbar-dock-inner {
-  height: 56px;
-  background: rgba(9, 13, 24, 0.92);
+  height: 54px;
+  background: rgba(9, 13, 24, 0.94);
   border-color: rgba(56, 189, 248, 0.28);
   box-shadow:
     0 14px 40px rgba(0, 0, 0, 0.6),
@@ -59,7 +59,7 @@
   align-items: center;
   gap: 0.65rem;
   text-decoration: none;
-  flex-shrink: 1;
+  flex-shrink: 0;
   min-width: 0;
 }
 
@@ -107,13 +107,8 @@
 .brand-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  gap: 0.14rem;
   min-width: 0;
-}
-
-.brand-name-wrap {
-  display: flex;
-  align-items: center;
 }
 
 .brand-logo .brand-name {
@@ -125,41 +120,24 @@
   white-space: nowrap;
 }
 
-.brand-status-wrap {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-size: 0.65rem;
+.brand-role-badge {
+  color: #f59e0b;
+  font-size: 0.64rem;
   font-weight: 600;
   line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 
-.brand-role-badge {
-  color: #f59e0b;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.brand-role-sep {
-  color: #64748b;
-  font-size: 0.7rem;
-}
-
-.brand-univ-tag {
-  color: #38bdf8;
-  font-weight: 500;
-}
-
-/* 3. Center Dock Navigation Track
-   Explicitly override legacy App.css min-width: 900px rules */
+/* 3. Streamlined Center Dock Track */
 .navbar-dock-inner .desktop-nav {
   display: none;
   flex: 1 1 auto;
   min-width: 0;
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 960px) {
   .navbar-dock-inner .desktop-nav {
     display: flex;
     align-items: center;
@@ -170,25 +148,28 @@
 .nav-dock-track {
   display: flex;
   align-items: center;
-  gap: 0.08rem;
-  max-width: 100%;
+  gap: 0.15rem;
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 9999px;
-  padding: 0.2rem 0.24rem;
+  padding: 0.22rem 0.28rem;
 }
 
 .nav-dock-item {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
-  padding: 0.36rem 0.48rem;
+  gap: 0.35rem;
+  padding: 0.4rem 0.72rem;
   border-radius: 9999px;
-  font-size: 0.79rem;
+  font-size: 0.82rem;
   font-weight: 500;
+  line-height: 1.2;
   color: #94a3b8;
   text-decoration: none;
+  background: transparent;
   border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   position: relative;
@@ -213,35 +194,92 @@
   justify-content: center;
   background: rgba(56, 189, 248, 0.22);
   color: #7dd3fc;
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  min-width: 17px;
-  height: 17px;
-  padding: 0 0.32rem;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 0.34rem;
   border-radius: 9999px;
   line-height: 1;
 }
 
-/* 4. Action Controls on the Right */
+/* "More" Dropdown Menu */
+.nav-more-wrap {
+  position: relative;
+}
+
+.nav-more-chevron {
+  transition: transform 0.2s ease;
+}
+
+.nav-more-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+.nav-more-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 196px;
+  background: rgba(11, 17, 32, 0.96);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: 16px;
+  padding: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.65);
+  z-index: 200;
+}
+
+.nav-dropdown-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.85rem;
+  border-radius: 10px;
+  font-size: 0.83rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  text-decoration: none;
+  transition: all 0.18s ease;
+}
+
+.nav-dropdown-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.nav-dropdown-item.active {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+/* 4. Focused Action Controls on the Right */
 .navbar-dock-inner .nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.5rem;
   flex-shrink: 0;
 }
 
-/* Harmonized Command Palette Trigger Pill */
+/* Compact Command Palette Trigger Pill */
 .navbar-dock-inner .cmd-palette-pill {
   height: 36px;
-  padding: 0 0.72rem;
+  padding: 0 0.68rem;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
   color: #cbd5e1;
   font-size: 0.78rem;
   font-weight: 500;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.42rem;
   white-space: nowrap;
   flex-shrink: 0;
@@ -254,66 +292,60 @@
   color: #ffffff;
 }
 
-/* Compact PWA Install Pill */
-.nav-install-compact-btn {
+.navbar-dock-inner .cmd-pill-kbd {
+  font-size: 0.66rem;
+  line-height: 1.1;
+  padding: 0.18rem 0.42rem;
+}
+
+/* Language Switcher Compact Pill */
+.nav-lang-desktop {
+  display: none;
+}
+
+@media (min-width: 960px) {
+  .nav-lang-desktop {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.nav-lang-cycle-btn {
   height: 36px;
-  padding: 0 0.65rem 0 0.42rem;
+  padding: 0 0.72rem;
   background: rgba(255, 255, 255, 0.045);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
-  color: #f1f5f9;
-  font-size: 0.78rem;
-  font-weight: 600;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  justify-content: center;
+  gap: 0.36rem;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: all 0.25s ease;
+  transition: all 0.2s ease;
 }
 
-.nav-install-compact-btn:hover {
-  background: rgba(255, 255, 255, 0.09);
+.nav-lang-cycle-btn:hover {
+  background: rgba(56, 189, 248, 0.14);
   border-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.2);
-  transform: translateY(-1px);
-}
-
-.nav-app-icon-squircle {
-  width: 22px;
-  height: 22px;
-  border-radius: 6px;
-  overflow: hidden;
-  border: 1px solid rgba(56, 189, 248, 0.45);
-  flex-shrink: 0;
-}
-
-.nav-app-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-}
-
-.nav-app-label {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #f8fafc;
-}
-
-.nav-app-dl-icon {
-  color: #38bdf8;
+  color: #ffffff;
 }
 
 /* Executive Hire Me CTA Button */
 .nav-hire-btn {
   height: 36px;
-  padding: 0 0.95rem;
+  padding: 0 1rem;
   background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
@@ -367,7 +399,7 @@
   border-color: rgba(56, 189, 248, 0.45);
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 960px) {
   .navbar-dock-inner .mobile-toggle-btn {
     display: none;
   }
@@ -436,17 +468,17 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .mobile-nav-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.72rem 1rem;
+  padding: 0.68rem 1rem;
   border-radius: 12px;
   color: #cbd5e1;
-  font-size: 0.94rem;
+  font-size: 0.92rem;
   font-weight: 500;
   text-decoration: none;
   border: 1px solid transparent;
@@ -515,33 +547,11 @@
 
 /* 6. Responsive Breakpoints */
 
-/* Standard laptops (1200px - 1439px): keep all 9 links crisp without crowding */
-@media (max-width: 1439px) and (min-width: 1200px) {
-  .navbar-dock-inner {
-    gap: 0.5rem;
-  }
-  .brand-univ-tag,
-  .brand-role-sep,
-  .cmd-pill-text {
-    display: none;
-  }
-  .navbar-dock-inner .cmd-palette-pill {
-    padding: 0 0.56rem;
-  }
-  .nav-dock-track {
-    gap: 0.04rem;
-    padding: 0.18rem 0.22rem;
-  }
+/* Medium screens (960px - 1140px): compact pill padding */
+@media (max-width: 1140px) and (min-width: 960px) {
   .nav-dock-item {
-    padding: 0.34rem 0.42rem;
-    font-size: 0.77rem;
-  }
-}
-
-/* Tablets and narrow desktop windows (< 1200px): drawer toggle keeps dock spacious */
-@media (max-width: 1199px) {
-  .cmd-pill-text {
-    display: none;
+    padding: 0.36rem 0.54rem;
+    font-size: 0.78rem;
   }
 }
 
@@ -572,28 +582,18 @@
     overflow: hidden;
     text-overflow: ellipsis;
   }
-  .brand-status-wrap {
-    font-size: 0.6rem;
-  }
   .brand-role-badge {
+    font-size: 0.58rem;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  .brand-role-sep,
-  .brand-univ-tag {
-    display: none;
   }
   .navbar-dock-inner .cmd-palette-pill {
     width: 34px;
     height: 34px;
     padding: 0;
-    justify-content: center;
   }
   .cmd-pill-kbd {
     display: none;
-  }
-  .nav-install-compact-btn {
-    display: none; /* Available inside the mobile drawer */
   }
   .nav-hire-btn {
     height: 34px;
@@ -623,41 +623,6 @@
 }
 
 /* 7. Multilingual Language Switcher Controls */
-.nav-lang-desktop {
-  display: none;
-}
-
-@media (min-width: 1360px) {
-  .nav-lang-desktop {
-    display: inline-flex;
-    align-items: center;
-  }
-}
-
-.nav-lang-cycle-btn {
-  height: 36px;
-  padding: 0 0.62rem;
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 9999px;
-  color: #cbd5e1;
-  font-size: 0.74rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.32rem;
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.2s ease;
-}
-
-.nav-lang-cycle-btn:hover {
-  background: rgba(56, 189, 248, 0.14);
-  border-color: rgba(56, 189, 248, 0.45);
-  color: #ffffff;
-}
-
 .lang-switcher-group {
   display: inline-flex;
   align-items: center;
@@ -675,12 +640,17 @@
 }
 
 .lang-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: transparent;
   border: 1px solid transparent;
   color: #94a3b8;
-  font-size: 0.72rem;
+  font-family: inherit;
+  font-size: 0.74rem;
   font-weight: 700;
-  padding: 0.22rem 0.52rem;
+  line-height: 1.2;
+  padding: 0.28rem 0.6rem;
   border-radius: 9999px;
   cursor: pointer;
   transition: all 0.18s ease;

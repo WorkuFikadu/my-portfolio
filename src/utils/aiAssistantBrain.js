@@ -250,9 +250,9 @@ export function generateAiResponse(rawQuestion) {
     return {
       paragraphs: [
         `Great engineering question! Here's how Worku approaches choosing the right stack for real-world products:`,
-        `• **Mobile Apps**: Use **Flutter** or **React Native** when launching fast on both Android & iOS from one codebase, and **Kotlin (Jetpack Compose)** for deep native Android performance.\n` +
-        `• **Web & SaaS**: **React.js / Next.js + Node.js/Express** gives fast interactive UIs, SEO, and clean REST/microservice APIs.\n` +
-        `• **Databases**: Use **PostgreSQL / MySQL** whenever financial transactions or relational integrity matter (ACID compliance), and **MongoDB / Firebase** for real-time feeds or flexible documents.`
+        `• **Mobile Apps**: Use **Flutter** or **React Native** for rapid cross-platform iOS & Android delivery, and **Kotlin (Jetpack Compose)** for deep native Android Material 3 performance.\n` +
+        `• **Web & SaaS**: **React 19 / Next.js (App Router) + TypeScript + Node.js/Serverless** delivers fast interactive UIs, SSR/SEO, and type-safe APIs.\n` +
+        `• **Cloud, AI & Data**: Pair **PostgreSQL / MySQL** (ACID transactions) with **Redis** caching, **Azure Container Apps + KEDA** autoscaling, and structured **LLM / Gemini API** integrations.`
       ],
       bullets: [
         'Custom web portals, mobile apps, booking/POS, school/clinic management, or SaaS MVPs',
@@ -281,7 +281,7 @@ export function generateAiResponse(rawQuestion) {
       recommendation: `Ready to bring Worku onto your team or project? Reach out directly by phone, email, or the Contact page.`,
       route: { label: 'Contact Worku', path: '/contact' },
       showContactActions: true,
-      followUps: ['Goldman Tech Leadership', 'Certificates (12)', 'Pricing & Timeline']
+      followUps: ['Goldman Tech Leadership', 'Certificates (13)', 'Pricing & Timeline']
     };
   }
 
@@ -320,7 +320,8 @@ export function generateAiResponse(rawQuestion) {
       ['amansisa', 4], ['achievement', 4], ['cursor', 5], ['udacity', 5], ['nanodegree', 5],
       ['azure', 4], ['keda', 5], ['prompt engineering', 5], ['navt', 5], ['ehrc', 5],
       ['human rights', 5], ['ict4da', 5], ['ieee', 5], ['reviewer', 4], ['ethio telecom', 5],
-      ['ctf', 5], ['capture the flag', 5], ['cyber security', 4]
+      ['ctf', 5], ['capture the flag', 5], ['cyber security', 4], ['africa youth forum', 5],
+      ['biruk aschalew', 5], ['adwa', 4]
     ])
   };
 
@@ -376,7 +377,7 @@ export function generateAiResponse(rawQuestion) {
       recommendation: `Interested in Worku's academic research, internships, or graduate engineering roles? Reach out to him directly!`,
       route: { label: 'View About & Education', path: '/about' },
       showContactActions: true,
-      followUps: ['Skills & Tech Stack', 'Certificates (12)', 'About Worku']
+      followUps: ['Skills & Tech Stack', 'Certificates (13)', 'About Worku']
     };
   }
 
@@ -427,7 +428,7 @@ export function generateAiResponse(rawQuestion) {
       recommendation: `Need a developer proficient across this stack? Contact Worku directly to discuss your technical requirements.`,
       route: { label: 'View Skills Page', path: '/skills' },
       showContactActions: true,
-      followUps: ['Featured Projects', 'All 8 Services', 'Certificates (12)']
+      followUps: ['Featured Projects', 'All 8 Services', 'Certificates (13)']
     };
   }
 

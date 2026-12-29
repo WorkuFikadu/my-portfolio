@@ -11,42 +11,49 @@ const SOLUTION_OPTIONS = [
     label: 'Mobile App (Android & iOS)',
     baseWeeks: 4,
     baseUsd: 1200,
-    stack: ['Flutter / Dart', 'Kotlin', 'REST API', 'Firebase']
+    stack: ['Flutter / Dart', 'Kotlin Jetpack Compose', 'REST / GraphQL API', 'Firebase']
   },
   {
     id: 'erp',
     label: 'Custom ERP & Inventory',
     baseWeeks: 6,
     baseUsd: 2200,
-    stack: ['React.js', 'Node.js', 'PostgreSQL', 'RBAC']
+    stack: ['React 19 / TypeScript', 'Node.js', 'PostgreSQL + Redis', 'RBAC']
   },
   {
     id: 'ecommerce',
     label: 'E-Commerce + Telebirr/CBE',
     baseWeeks: 4,
     baseUsd: 1400,
-    stack: ['Next.js / React', 'Node.js', 'Telebirr / CBE API', 'MySQL']
+    stack: ['Next.js App Router', 'TypeScript', 'Telebirr / CBE API', 'PostgreSQL']
+  },
+  {
+    id: 'ai-automation',
+    label: 'AI Assistant & LLM Workflow',
+    baseWeeks: 3,
+    baseUsd: 1100,
+    stack: ['Gemini / OpenAI APIs', 'Prompt Engineering', 'Azure Container Apps + KEDA', 'Node.js']
   },
   {
     id: 'fullstack',
     label: 'Full-Stack Web Platform',
     baseWeeks: 3,
     baseUsd: 900,
-    stack: ['React.js', 'Express.js', 'PostgreSQL', 'JWT Auth']
+    stack: ['React 19 + Vite', 'TypeScript', 'PostgreSQL / Express', 'JWT / OAuth 2.0']
   },
   {
     id: 'ict',
     label: 'Public / Municipal ICT System',
     baseWeeks: 6,
     baseUsd: 2400,
-    stack: ['React.js', 'Node.js / PHP', 'MySQL', 'Fayda ID Ready']
+    stack: ['React 19', 'Node.js / PHP', 'MySQL / PostgreSQL', 'Fayda ID Ready']
   },
   {
     id: 'security',
     label: 'Cybersecurity & OWASP Audit',
     baseWeeks: 1,
     baseUsd: 550,
-    stack: ['OWASP Top 10', 'JWT / MFA', 'CSP & Hardening', 'Pen-Test']
+    stack: ['OWASP Top 10', 'JWT / MFA', 'Zero-Trust CSP', 'Pen-Test']
   }
 ];
 

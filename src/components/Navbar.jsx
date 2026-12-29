@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { NavLink, Link, useLocation } from 'react-router-dom';
 import { personalData } from '../portfolioData';
-import { Menu, X, Sparkles, ArrowUpRight, Phone, Mail } from 'lucide-react';
+import { Menu, X, Sparkles, ArrowUpRight, Phone, Mail, ChevronDown } from 'lucide-react';
 import InstallAppBtn from './InstallAppBtn';
 import CommandPalette from './CommandPalette';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -11,6 +11,8 @@ import { useLanguage } from '../context/languageStore';
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef(null);
   const location = useLocation();
   const { t } = useLanguage();
 
@@ -26,6 +28,29 @@ export default function Navbar() {
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [location.pathname]);
+
+  // Close desktop "More" dropdown on outside click or Escape
+  useEffect(() => {
+    if (!moreOpen) return undefined;
+
+    const handleClickOutside = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) {
+        setMoreOpen(false);
+      }
+    };
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMoreOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [moreOpen]);
 
   // Support Escape key and lock body scroll while mobile drawer is open
   useEffect(() => {
@@ -46,48 +71,54 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const navLinks = [
+  const primaryLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Services', path: '/services' },
-    { name: 'Leadership', path: '/leadership' },
-    { name: 'Certificates', path: '/certificates', badge: String(personalData.certificates.length) },
-    { name: 'Skills', path: '/skills' },
     { name: 'Projects', path: '/projects' },
+    { name: 'Certificates', path: '/certificates', badge: String(personalData.certificates.length) }
+  ];
+
+  const secondaryLinks = [
+    { name: 'Leadership', path: '/leadership' },
+    { name: 'Skills', path: '/skills' },
     { name: 'Experience', path: '/experience' },
+    { name: 'Insights', path: '/insights' },
+    { name: 'Gallery', path: '/gallery' }
+  ];
+
+  const mobileLinks = [
+    ...primaryLinks,
+    ...secondaryLinks,
     { name: 'Contact', path: '/contact' }
   ];
 
+  const isSecondaryActive = secondaryLinks.some((link) => link.path === location.pathname);
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
   return (
     <div className={`navbar-dock-wrapper ${scrolled ? 'is-scrolled' : ''}`}>
       <header className="navbar-dock-inner">
-        {/* Brand Area */}
+        {/* Clean Brand Identity */}
         <Link to="/" className="brand-logo" aria-label="Worku Fikadu Home">
           <div className="brand-monogram">
             <span className="monogram-text">WF</span>
             <span className="brand-live-pulse" title="Available for hire & lead roles"></span>
           </div>
           <div className="brand-meta">
-            <div className="brand-name-wrap">
-              <span className="brand-name">{personalData.name}</span>
-            </div>
-            <div className="brand-status-wrap">
-              <span className="brand-role-badge">Goldman Tech PLC</span>
-              <span className="brand-role-sep">·</span>
-              <span className="brand-univ-tag">Jimma CS</span>
-            </div>
+            <span className="brand-name">{personalData.name}</span>
+            <span className="brand-role-badge">Goldman Tech PLC</span>
           </div>
         </Link>
 
-        {/* Center Dock Navigation */}
+        {/* Simplified Center Dock Navigation */}
         <nav className="desktop-nav" aria-label="Primary Navigation">
           <div className="nav-dock-track">
-            {navLinks.map((link) => (
+            {primaryLinks.map((link) => (
               <NavLink
                 key={link.name}
                 to={link.path}
+                onClick={() => setMoreOpen(false)}
                 className={({ isActive }) => `nav-dock-item ${isActive ? 'active-dock-item' : ''}`}
                 end={link.path === '/'}
               >
@@ -97,16 +128,44 @@ export default function Navbar() {
                 )}
               </NavLink>
             ))}
+
+            <div className="nav-more-wrap" ref={moreRef}>
+              <button
+                type="button"
+                className={`nav-dock-item nav-more-trigger ${isSecondaryActive || moreOpen ? 'active-dock-item' : ''}`}
+                onClick={() => setMoreOpen((prev) => !prev)}
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+              >
+                <span>{t.nav.More || 'More'}</span>
+                <ChevronDown size={14} className={`nav-more-chevron ${moreOpen ? 'rotated' : ''}`} />
+              </button>
+
+              {moreOpen && (
+                <div className="nav-more-dropdown" role="menu">
+                  {secondaryLinks.map((link) => (
+                    <NavLink
+                      key={link.name}
+                      to={link.path}
+                      role="menuitem"
+                      onClick={() => setMoreOpen(false)}
+                      className={({ isActive }) => `nav-dropdown-item ${isActive ? 'active' : ''}`}
+                    >
+                      <span>{t.nav[link.name] || link.name}</span>
+                    </NavLink>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
         </nav>
 
-        {/* Action Controls */}
+        {/* Focused Action Controls */}
         <div className="nav-actions">
           <CommandPalette />
           <div className="nav-lang-desktop">
             <LanguageSwitcher compact={true} />
           </div>
-          <InstallAppBtn compact={true} />
 
           <Link to="/contact" className="nav-hire-btn">
             <Sparkles size={14} className="hire-sparkle-icon" />
@@ -127,7 +186,7 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* Mobile Drawer rendered via portal so viewport overlay is unconstrained */}
+      {/* Mobile Drawer rendered via portal */}
       {mobileMenuOpen && createPortal(
         <div className="mobile-menu-overlay" onClick={closeMobileMenu}>
           <div
@@ -144,7 +203,7 @@ export default function Navbar() {
                 </div>
                 <div className="brand-meta">
                   <span className="brand-name">{personalData.name}</span>
-                  <span className="brand-sub">Technical Lead · Goldman Tech</span>
+                  <span className="brand-sub">Goldman Tech PLC</span>
                 </div>
               </div>
               <button
@@ -158,7 +217,7 @@ export default function Navbar() {
             </div>
 
             <ul className="mobile-nav-list">
-              {navLinks.map((link) => (
+              {mobileLinks.map((link) => (
                 <li key={link.name}>
                   <NavLink
                     to={link.path}

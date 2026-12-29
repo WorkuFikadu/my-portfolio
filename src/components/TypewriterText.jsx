@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from 'react';
 
 const words = [
-  'Full-Stack Web Developer',
+  'Full-Stack & AI Systems Engineer',
   'Technical Team Leader @ Goldman Tech',
-  'Jimma University CS Candidate',
-  'Scalable Systems Architect',
-  'Multilingual Problem Solver'
+  'Cloud-Native & Azure KEDA Architect',
+  'Flutter & Jetpack Compose Developer',
+  'Jimma University CS Candidate'
 ];
 
 export default function TypewriterText() {
