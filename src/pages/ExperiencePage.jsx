@@ -4,45 +4,11 @@ import { useLanguage } from '../context/languageStore';
 
 export default function ExperiencePage() {
   const { t, lang } = useLanguage();
-  const practicalTraining = [
-    {
-      title: "Academic & Personal Projects Development",
-      desc: "Spearheaded the development of multiple software projects from initial conception through to deployment. This hands-on experience has refined my ability to translate abstract requirements into functional, user-centric software applications.",
-      badge: "Full-Cycle Engineering"
-    },
-    {
-      title: "Software Engineering Principles & Agile Methodologies",
-      desc: "Consistently applied core software engineering methodologies (Agile, iterative design, code reviews) in real-world scenarios. Emphasis placed on writing clean, modular, and well-documented code that is easy to maintain and scale.",
-      badge: "Agile & Clean Architecture"
-    },
-    {
-      title: "Advanced Problem Solving & Algorithmic Design",
-      desc: "Regularly engaged in rigorous coding challenges and system design exercises to sharpen algorithmic thinking. This daily practice ensures I can tackle complex logic bugs and architect optimized data flows efficiently.",
-      badge: "Algorithmic Rigor"
-    }
-  ];
-
-  const competencies = [
-    {
-      icon: <Brain size={24} className="text-accent" />,
-      title: "Problem Solving & Analytical Thinking",
-      desc: "I approach challenges methodically, breaking down large problems into manageable components and applying data structures and algorithms effectively."
-    },
-    {
-      icon: <Code size={24} className="text-emerald" />,
-      title: "Full-Stack Development",
-      desc: "Bridging the gap between beautiful user interfaces and powerful backend servers to deliver complete, cohesive digital products."
-    },
-    {
-      icon: <Cpu size={24} className="text-secondary" />,
-      title: "Software Design & Architecture",
-      desc: "Designing systems with scalability in mind. I prioritize database normalization, RESTful API design, and modular component structures."
-    },
-    {
-      icon: <Star size={24} className="text-amber" />,
-      title: "Team Collaboration & Communication",
-      desc: "Effective team player capable of clearly communicating technical concepts to both technical and non-technical stakeholders."
-    }
+  const compIcons = [
+    <Brain key="b" size={24} className="text-accent" />,
+    <Code key="c" size={24} className="text-emerald" />,
+    <Cpu key="p" size={24} className="text-secondary" />,
+    <Star key="s" size={24} className="text-amber" />
   ];
 
   return (
@@ -67,7 +33,7 @@ export default function ExperiencePage() {
               </h2>
 
               <div className="training-cards-list">
-                {practicalTraining.map((item, idx) => (
+                {t.experience.trainingItems.map((item, idx) => (
                   <div key={idx} className="card-glass training-card">
                     <div className="training-badge-pill">{item.badge}</div>
                     <h3>{item.title}</h3>
@@ -85,10 +51,10 @@ export default function ExperiencePage() {
               </h2>
 
               <div className="competencies-grid-block">
-                {competencies.map((comp, idx) => (
+                {t.experience.competencyItems.map((comp, idx) => (
                   <div key={idx} className="card-glass comp-item-card">
                     <div className="comp-icon-box">
-                      {comp.icon}
+                      {compIcons[idx % compIcons.length]}
                     </div>
                     <h4>{comp.title}</h4>
                     <p>{comp.desc}</p>
@@ -99,7 +65,7 @@ export default function ExperiencePage() {
               {/* Callout quote */}
               <div className="engineering-quote-box card-glass">
                 <p>
-                  <em>"Continuously improving skills in advanced system design and scalable applications to solve real-world problems in Ethiopia."</em>
+                  <em>&ldquo;{t.experience.quote}&rdquo;</em>
                 </p>
                 <span className="quote-author">— Worku Fikadu</span>
               </div>

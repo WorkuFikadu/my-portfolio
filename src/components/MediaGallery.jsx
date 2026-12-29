@@ -2,9 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { personalData } from '../portfolioData';
 import { Image as ImageIcon, ZoomIn, X } from 'lucide-react';
+import { useLanguage } from '../context/languageStore';
 
 export default function MediaGallery() {
   const { mediaShowcase } = personalData;
+  const { t, lang } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('All');
   const [selectedItem, setSelectedItem] = useState(null);
 
@@ -35,15 +37,13 @@ export default function MediaGallery() {
   return (
     <section id="gallery" className="section-padding gallery-section">
       <div className="container">
-        <div className="section-header text-center">
+        <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           <div className="badge-chip">
             <ImageIcon size={16} />
-            <span>Media &amp; Visual Showcase</span>
+            <span>{t.gallery.badge}</span>
           </div>
-          <h2 className="section-title">Executive Portraits, Squads &amp; Posters</h2>
-          <p className="section-subtitle">
-            Curated visual highlights from Goldman Tech PLC leadership sprints, executive portraits, and technical roadmaps.
-          </p>
+          <h2 className="section-title">{t.gallery.title}</h2>
+          <p className="section-subtitle">{t.gallery.subtitle}</p>
         </div>
 
         <div className="filter-pill-bar">
@@ -54,7 +54,7 @@ export default function MediaGallery() {
               className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
               onClick={() => setActiveCategory(cat)}
             >
-              {cat}
+              {cat === 'All' ? t.common.all : cat}
             </button>
           ))}
         </div>
@@ -66,7 +66,7 @@ export default function MediaGallery() {
                 <img src={item.image} alt={item.title} className="media-thumb-img" />
                 <div className="cert-hover-overlay">
                   <ZoomIn size={26} className="zoom-icon" />
-                  <span>View Full Visual</span>
+                  <span>{t.gallery.viewVisual}</span>
                 </div>
                 {item.category && (
                   <span className="cert-category-badge">{item.category}</span>

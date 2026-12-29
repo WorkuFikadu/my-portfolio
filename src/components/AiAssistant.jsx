@@ -7,6 +7,7 @@ import { personalData } from '../portfolioData';
 import { sanitizeInput } from '../utils/security';
 import { generateAiResponse } from '../utils/aiAssistantBrain';
 import { trackEvent } from '../utils/analytics';
+import { useLanguage } from '../context/languageStore';
 
 /**
  * Safely renders inline **bold** and *italic* segments using React elements
@@ -27,6 +28,7 @@ function renderFormattedLine(text) {
 
 const INITIAL_MESSAGE = {
   sender: 'bot',
+  isInitial: true,
   paragraphs: [
     `Hello! I'm **Worku Fikadu's AI Portfolio Assistant**. Ask me anything about Worku's background, all 9 engineering services, Goldman Tech PLC leadership, projects, skills, or 13 verified certifications.`,
     `You can also ask **out-of-the-box tech or project questions** — I'll answer and connect you directly with Worku!`
@@ -42,6 +44,7 @@ const INITIAL_MESSAGE = {
 };
 
 export default function AiAssistant() {
+  const { t, lang } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([INITIAL_MESSAGE]);
   const [input, setInput] = useState('');
@@ -146,7 +149,7 @@ export default function AiAssistant() {
       >
         <div className="ai-trigger-pulse"></div>
         <Bot size={22} className="ai-bot-icon" />
-        <span className="ai-trigger-text">Ask AI</span>
+        <span className="ai-trigger-text">{t.ai.triggerText}</span>
       </button>
 
       {/* Interactive Chat Window */}
@@ -154,17 +157,17 @@ export default function AiAssistant() {
         <div
           className="ai-chat-window card-glass"
           role="dialog"
-          aria-label="Worku AI Assistant"
+          aria-label={t.ai.headerTitle}
         >
-          <div className="ai-chat-header">
+          <div className="ai-chat-header" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <div className="ai-header-info">
               <div className="ai-avatar-wrap">
                 <Bot size={18} />
               </div>
               <div>
-                <h4>Worku AI Assistant</h4>
+                <h4>{t.ai.headerTitle}</h4>
                 <span className="ai-status-indicator">
-                  <span className="pulsing-dot mini"></span> Portfolio AI · Hybrid Cloud &amp; Offline
+                  <span className="pulsing-dot mini"></span> {t.ai.statusLabel}
                 </span>
               </div>
             </div>
@@ -189,7 +192,7 @@ export default function AiAssistant() {
             </div>
           </div>
 
-          <div className="ai-chat-body">
+          <div className="ai-chat-body" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             {messages.map((m, idx) => (
               <div key={idx} className={`ai-message-bubble ${m.sender === 'user' ? 'user' : 'bot'}`}>
                 {m.sender === 'bot' && <Bot size={16} className="message-icon" />}
@@ -198,7 +201,10 @@ export default function AiAssistant() {
                     <p>{m.text}</p>
                   ) : (
                     <>
-                      {m.paragraphs?.map((para, pIdx) => (
+                      {(m.isInitial
+                        ? [t.ai.initialParagraph1, t.ai.initialParagraph2]
+                        : m.paragraphs
+                      )?.map((para, pIdx) => (
                         <p key={pIdx} className="ai-msg-paragraph">
                           {para.split('\n').map((line, lIdx) => (
                             <React.Fragment key={lIdx}>
@@ -295,7 +301,7 @@ export default function AiAssistant() {
 
             {!isTyping && (
               <div className="ai-quick-prompts">
-                <span className="quick-title">Ask or Explore:</span>
+                <span className="quick-title">{t.ai.quickTitle}</span>
                 <div className="quick-chips-row">
                   {activeFollowUps.map((q) => (
                     <button
@@ -319,10 +325,11 @@ export default function AiAssistant() {
               handleSend();
             }}
             className="ai-chat-input-bar"
+            dir={lang === 'ar' ? 'rtl' : 'ltr'}
           >
             <input
               type="text"
-              placeholder="Ask about Worku, services, or any idea..."
+              placeholder={t.ai.inputPlaceholder}
               value={input}
               maxLength={320}
               onChange={(e) => setInput(e.target.value)}

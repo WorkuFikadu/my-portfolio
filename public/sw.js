@@ -1,4 +1,4 @@
-const CACHE_NAME = 'worku-portfolio-v4';
+const CACHE_NAME = 'worku-portfolio-v5';
 
 self.addEventListener('install', (event) => {
   const baseUrl = self.registration.scope;

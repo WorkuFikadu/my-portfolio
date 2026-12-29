@@ -4,6 +4,7 @@ import { Calculator, Clock, Layers, Sparkles, ArrowRight, Check, Copy, MessageCi
 import { personalData } from '../portfolioData';
 import BookingModal from './BookingModal';
 import { trackEvent } from '../utils/analytics';
+import { useLanguage } from '../context/languageStore';
 
 const SOLUTION_OPTIONS = [
   {
@@ -72,6 +73,7 @@ const ADDONS = [
 ];
 
 export default function ProjectEstimator() {
+  const { t, lang } = useLanguage();
   const [solutionId, setSolutionId] = useState('ecommerce');
   const [scaleId, setScaleId] = useState('growth');
   const [selectedAddons, setSelectedAddons] = useState(['payments']);
@@ -132,20 +134,20 @@ export default function ProjectEstimator() {
   };
 
   return (
-    <div className="estimator-panel card-glass" id="project-estimator">
+    <div className="estimator-panel card-glass" id="project-estimator" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="estimator-header">
         <div className="badge-chip mb-0">
           <Calculator size={15} />
-          <span>Interactive Scope &amp; Timeline Estimator</span>
+          <span>{t.estimator.badge}</span>
         </div>
-        <h3>Estimate Your Project Timeline &amp; Architecture</h3>
-        <p>Select your solution, scale tier, and integrations to generate an instant sprint estimate for Worku.</p>
+        <h3>{t.estimator.title}</h3>
+        <p>{t.estimator.subtitle}</p>
       </div>
 
       <div className="estimator-grid">
         <div className="estimator-controls">
           <div className="estimator-group">
-            <label className="estimator-label">1. Choose Solution</label>
+            <label className="estimator-label">{t.estimator.step1}</label>
             <div className="estimator-options-grid">
               {SOLUTION_OPTIONS.map((sol) => (
                 <button
@@ -161,7 +163,7 @@ export default function ProjectEstimator() {
           </div>
 
           <div className="estimator-group">
-            <label className="estimator-label">2. Complexity &amp; Scale</label>
+            <label className="estimator-label">{t.estimator.step2}</label>
             <div className="estimator-scale-row">
               {SCALE_TIERS.map((tier) => (
                 <button
@@ -178,7 +180,7 @@ export default function ProjectEstimator() {
           </div>
 
           <div className="estimator-group">
-            <label className="estimator-label">3. Optional Modules &amp; Integrations</label>
+            <label className="estimator-label">{t.estimator.step3}</label>
             <div className="estimator-addons-row">
               {ADDONS.map((addon) => {
                 const active = selectedAddons.includes(addon.id);
@@ -201,26 +203,26 @@ export default function ProjectEstimator() {
         <div className="estimator-summary-card">
           <div className="summary-top-badge">
             <Sparkles size={14} />
-            <span>Instant Blueprint</span>
+            <span>{t.estimator.blueprintTag}</span>
           </div>
 
           <div className="summary-metrics-pair">
             <div className="summary-metric-box">
               <span className="summary-metric-label">
-                <Clock size={14} /> Timeline
+                <Clock size={14} /> {t.estimator.timelineLabel}
               </span>
-              <strong>{estimate.minWeeks} – {estimate.maxWeeks} Weeks</strong>
+              <strong>{estimate.minWeeks} – {estimate.maxWeeks} {t.estimator.weeksUnit}</strong>
             </div>
             <div className="summary-metric-box">
               <span className="summary-metric-label">
-                <Layers size={14} /> Indicative Budget
+                <Layers size={14} /> {t.estimator.budgetLabel}
               </span>
               <strong>${estimate.minUsd.toLocaleString()} – ${estimate.maxUsd.toLocaleString()}</strong>
             </div>
           </div>
 
           <div className="summary-stack-block">
-            <span className="summary-sub-title">Recommended Architecture Stack</span>
+            <span className="summary-sub-title">{t.estimator.stackLabel}</span>
             <div className="summary-stack-tags">
               {estimate.sol.stack.map((tech) => (
                 <span key={tech} className="tech-badge">{tech}</span>
@@ -228,13 +230,11 @@ export default function ProjectEstimator() {
             </div>
           </div>
 
-          <p className="estimator-disclaimer">
-            *Indicative estimate. Final Ethiopian Birr (ETB) or USD quote is confirmed after a quick discovery call based on exact workflows.
-          </p>
+          <p className="estimator-disclaimer">{t.estimator.disclaimer}</p>
 
           <div className="estimator-actions">
             <button type="button" onClick={handleSendToContact} className="btn btn-primary btn-block">
-              <span>Pre-Fill Contact Form</span>
+              <span>{t.estimator.prefillBtn}</span>
               <ArrowRight size={16} />
             </button>
             <div className="estimator-secondary-actions">
@@ -244,7 +244,7 @@ export default function ProjectEstimator() {
                 className="btn btn-secondary btn-sm"
               >
                 <Calendar size={15} />
-                <span>Book 15-Min Call</span>
+                <span>{t.estimator.bookCallBtn}</span>
               </button>
               <a
                 href={whatsappUrl}
@@ -253,11 +253,11 @@ export default function ProjectEstimator() {
                 className="btn btn-outline btn-sm"
               >
                 <MessageCircle size={15} />
-                <span>WhatsApp Spec</span>
+                <span>{t.estimator.whatsappBtn}</span>
               </a>
               <button type="button" onClick={handleCopySpec} className="btn btn-outline btn-sm">
                 {copied ? <Check size={15} className="text-emerald" /> : <Copy size={15} />}
-                <span>{copied ? 'Copied!' : 'Copy Spec'}</span>
+                <span>{copied ? t.common.copied : t.estimator.copyBtn}</span>
               </button>
             </div>
           </div>

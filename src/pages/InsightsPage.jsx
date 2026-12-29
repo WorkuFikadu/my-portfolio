@@ -4,8 +4,10 @@ import { BookOpen, Clock, ArrowRight, Sparkles, Tag } from 'lucide-react';
 import TiltCard from '../components/TiltCard';
 import InsightReaderModal from '../components/InsightReaderModal';
 import { trackEvent } from '../utils/analytics';
+import { useLanguage } from '../context/languageStore';
 
 export default function InsightsPage() {
+  const { t, lang } = useLanguage();
   const [activeCat, setActiveCat] = useState('All');
   const [selectedArticle, setSelectedArticle] = useState(null);
 
@@ -24,17 +26,15 @@ export default function InsightsPage() {
     <div className="page-animate pt-page">
       <section className="section-padding insights-section">
         <div className="container">
-          <div className="section-header text-center">
+          <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <div className="badge-chip">
               <Sparkles size={16} />
-              <span>Technical Blog &amp; Architecture Notes</span>
+              <span>{t.insights.badge}</span>
             </div>
             <h1 className="section-title">
-              Engineering <span className="gradient-text">Insights &amp; Notes</span>
+              {t.insights.titlePrefix} <span className="gradient-text">{t.insights.titleHighlight}</span>
             </h1>
-            <p className="section-subtitle">
-              Deep dives into real systems Worku Fikadu has built and reviewed—from Fayda ID healthcare integration and ACID fintech ledgers to Azure KEDA scaling and IEEE ICT4DA-2026 research.
-            </p>
+            <p className="section-subtitle">{t.insights.subtitle}</p>
           </div>
 
           <div className="filter-pill-bar">
@@ -45,7 +45,7 @@ export default function InsightsPage() {
                 className={`filter-btn ${activeCat === cat ? 'active' : ''}`}
                 onClick={() => setActiveCat(cat)}
               >
-                {cat}
+                {cat === 'All' ? t.common.all : cat}
               </button>
             ))}
           </div>
@@ -81,7 +81,7 @@ export default function InsightsPage() {
                       onClick={() => handleOpenArticle(article)}
                     >
                       <BookOpen size={14} />
-                      <span>Read Technical Note</span>
+                      <span>{t.insights.readNoteBtn}</span>
                       <ArrowRight size={14} />
                     </button>
                   </div>

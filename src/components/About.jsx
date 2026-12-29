@@ -22,19 +22,19 @@ export default function About() {
           </div>
         </div>
 
-        <div className="about-grid">
+        <div className="about-grid" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           {/* Story Content */}
-          <div className="about-text-column" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <div className="about-text-column">
             <div className="story-card">
               <h3 className="story-heading">{t.about.storyIntroTitle}</h3>
-              <p>{personalData.story.intro}</p>
-              
+              <p>{t.about.storyIntro}</p>
+
               <div className="multilingual-callout">
                 <div className="callout-header">
                   <Languages size={22} className="text-accent" />
                   <h4>{t.about.storyMultiTitle}</h4>
                 </div>
-                <p>{personalData.story.multilingual}</p>
+                <p>{t.about.storyMulti}</p>
                 <div className="language-pills-row">
                   {personalData.languagesSpoken.map((langItem, idx) => (
                     <span key={idx} className="lang-pill">{langItem}</span>
@@ -43,10 +43,10 @@ export default function About() {
               </div>
 
               <h3 className="story-heading mt-6">{t.about.storyBoardingTitle}</h3>
-              <p>{personalData.story.boarding}</p>
+              <p>{t.about.storyBoarding}</p>
 
               <h3 className="story-heading mt-6">{t.about.storyUnivTitle}</h3>
-              <p>{personalData.story.university}</p>
+              <p>{t.about.storyUniv}</p>
             </div>
           </div>
 
@@ -77,11 +77,11 @@ export default function About() {
                 <h3>{t.about.visionTitle}</h3>
               </div>
               <blockquote className="quote-text">
-                "{personalData.vision}"
+                &ldquo;{t.about.visionQuote}&rdquo;
               </blockquote>
               <div className="vision-highlight-tag">
                 <Sparkles size={16} />
-                <span>The future is virtual — and I'm building it.</span>
+                <span>{t.about.visionHighlight}</span>
               </div>
             </div>
 
@@ -94,7 +94,7 @@ export default function About() {
                 <h3>{t.about.missionTitle}</h3>
               </div>
               <ul className="mission-list">
-                {personalData.mission.map((item, idx) => (
+                {t.about.missionItems.map((item, idx) => (
                   <li key={idx} className="mission-item">
                     <span className="check-bullet">✓</span>
                     <span>{item}</span>
@@ -102,23 +102,23 @@ export default function About() {
                 ))}
               </ul>
               <div className="motto-strip">
-                "Transforming Ethiopia's digital future — one connection at a time."
+                &ldquo;{t.about.mottoStrip}&rdquo;
               </div>
             </div>
 
             {/* Key Personal Details */}
             <div className="card-glass info-stats-box">
               <div className="info-stat-item">
-                <span className="info-label">Born</span>
-                <span className="info-value">{personalData.dob} (Oromia, Ethiopia)</span>
+                <span className="info-label">{t.about.bornLabel}</span>
+                <span className="info-value">{t.about.bornValue}</span>
               </div>
               <div className="info-stat-item">
-                <span className="info-label">Institution</span>
-                <span className="info-value">Jimma University (CS Dept)</span>
+                <span className="info-label">{t.about.institutionLabel}</span>
+                <span className="info-value">{t.about.institutionValue}</span>
               </div>
               <div className="info-stat-item">
-                <span className="info-label">Corporate Post</span>
-                <span className="info-value">Technical Team Leader (Goldman Tech PLC)</span>
+                <span className="info-label">{t.about.postLabel}</span>
+                <span className="info-value">{t.about.postValue}</span>
               </div>
             </div>
           </div>

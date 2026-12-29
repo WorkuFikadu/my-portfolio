@@ -50,12 +50,12 @@ export default function ProjectsPage() {
           <GitHubStatsBar />
 
           {/* Search and Category Filter Bar */}
-          <div className="project-controls-bar">
+          <div className="project-controls-bar" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <div className="project-search-box">
               <Search size={18} className="search-icon" />
               <input
                 type="text"
-                placeholder="Search projects by name, technology (e.g. React, Kotlin, PHP, Fayda)..."
+                placeholder={t.projects.searchPlaceholder}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -69,14 +69,14 @@ export default function ProjectsPage() {
                   className={`filter-btn ${filter === cat ? 'active' : ''}`}
                   onClick={() => setFilter(cat)}
                 >
-                  {cat}
+                  {cat === 'All' ? t.common.all : cat}
                 </button>
               ))}
             </div>
           </div>
 
           {/* Projects Grid with 3D Tilt */}
-          <div className="projects-grid mt-6">
+          <div className="projects-grid mt-6" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             {filteredProjects.map((project) => (
               <TiltCard key={project.id} className="project-tilt-wrapper" maxTilt={6}>
                 <div className="project-card card-glass">
@@ -115,7 +115,7 @@ export default function ProjectsPage() {
                     <p className="project-desc">{project.description}</p>
 
                     <div className="project-features-list">
-                      <span className="features-label">Core Capabilities:</span>
+                      <span className="features-label">{t.projects.highlightsLabel}</span>
                       <ul>
                         {project.features.map((feature, fIdx) => (
                           <li key={fIdx}>
@@ -178,7 +178,7 @@ export default function ProjectsPage() {
 
           {filteredProjects.length === 0 && (
             <div className="no-projects-found card-glass text-center mt-6">
-              <p>No projects match your current search criteria. Try a different keyword!</p>
+              <p>{t.projects.emptySearch}</p>
             </div>
           )}
 

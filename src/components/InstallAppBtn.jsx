@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { Download, Check } from 'lucide-react';
 import { fireConfetti } from '../utils/confetti';
+import { useLanguage } from '../context/languageStore';
 
 export default function InstallAppBtn({ className = '', compact = false }) {
+  const { t } = useLanguage();
   const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [installed, setInstalled] = useState(false);
 
@@ -85,9 +87,9 @@ export default function InstallAppBtn({ className = '', compact = false }) {
       </div>
       <span className="install-text-wrap">
         <span className="install-label">
-          {installed ? 'App Installed' : 'Install App'}
+          {installed ? t.common.appInstalled : t.common.installApp}
         </span>
-        <span className="install-sub">PWA Offline Ready</span>
+        <span className="install-sub">{t.common.pwaReady}</span>
       </span>
       {installed ? (
         <Check size={16} className="text-emerald" />

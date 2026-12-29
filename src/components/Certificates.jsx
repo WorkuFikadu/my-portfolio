@@ -64,20 +64,20 @@ export default function Certificates() {
               className={`filter-btn ${activeFilter === cat ? 'active' : ''}`}
               onClick={() => setActiveFilter(cat)}
             >
-              {cat}
+              {cat === 'All' ? t.common.all : cat}
             </button>
           ))}
         </div>
 
         {/* Certificates Grid */}
-        <div className="certificates-grid">
+        <div className="certificates-grid" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           {filteredCertificates.map((cert) => (
             <div key={cert.id} className="certificate-card">
               <div className="cert-img-container" onClick={() => setSelectedCert(cert)}>
                 <img src={cert.image} alt={cert.title} className="cert-thumbnail" />
                 <div className="cert-hover-overlay">
                   <ZoomIn size={28} className="zoom-icon" />
-                  <span>View Full Certificate</span>
+                  <span>{t.certificates.viewFull}</span>
                 </div>
                 <div className="cert-category-badge">{cert.category}</div>
               </div>
@@ -90,15 +90,15 @@ export default function Certificates() {
                   </span>
                   {cert.mentor && (
                     <span className="cert-mentor">
-                      Mentor: {cert.mentor}
+                      {t.certificates.mentorLabel} {cert.mentor}
                     </span>
                   )}
                 </div>
 
                 <h3 className="cert-title">{cert.title}</h3>
-                <p className="cert-issuer">Issued by: <strong>{cert.issuer}</strong></p>
+                <p className="cert-issuer">{t.certificates.issuedBy} <strong>{cert.issuer}</strong></p>
                 {cert.credentialId && (
-                  <p className="cert-credential-id">Credential ID: <code>{cert.credentialId}</code></p>
+                  <p className="cert-credential-id">{t.certificates.credIdLabel} <code>{cert.credentialId}</code></p>
                 )}
                 <p className="cert-desc">{cert.description}</p>
 
@@ -144,15 +144,13 @@ export default function Certificates() {
               />
               <div className="cert-hover-overlay">
                 <ZoomIn size={28} className="zoom-icon" />
-                <span>Enlarge Engineering Poster</span>
+                <span>{t.certificates.enlargePoster}</span>
               </div>
             </div>
-            <div className="poster-info">
-              <span className="badge-chip">Educational Roadmap</span>
-              <h3>The Web Development Journey</h3>
-              <p>
-                A systematic breakdown of core web technologies — HTML, CSS, JavaScript, and React — highlighting DOM manipulation, hooks, and scalable component architectures.
-              </p>
+            <div className="poster-info" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+              <span className="badge-chip">{t.certificates.roadmapBadge}</span>
+              <h3>{t.certificates.roadmapTitle}</h3>
+              <p>{t.certificates.roadmapDesc}</p>
               <div className="poster-highlights">
                 <span>Code Smart</span> • <span>Build Scalable</span> • <span>Deliver Impact</span>
               </div>

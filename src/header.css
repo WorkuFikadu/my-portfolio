@@ -337,6 +337,54 @@
   color: #ffffff;
 }
 
+.nav-lang-dropdown-wrap {
+  position: relative;
+}
+
+.nav-lang-menu {
+  min-width: 176px;
+}
+
+.nav-lang-option {
+  width: 100%;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+  justify-content: flex-start;
+  gap: 0.55rem;
+}
+
+.lang-option-code {
+  font-size: 0.7rem;
+  font-weight: 800;
+  color: #38bdf8;
+  min-width: 24px;
+}
+
+.lang-option-name {
+  flex: 1;
+  text-align: left;
+}
+
+.lang-option-check {
+  color: #38bdf8;
+  flex-shrink: 0;
+}
+
+.lang-pill-label-full {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .lang-pill-label-full {
+    display: inline;
+    font-weight: 500;
+    margin-left: 0.2rem;
+    opacity: 0.85;
+  }
+}
+
 /* Executive Hire Me CTA Button */
 .nav-hire-btn {
   height: 36px;

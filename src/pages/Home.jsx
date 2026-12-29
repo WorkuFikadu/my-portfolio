@@ -105,7 +105,7 @@ export default function Home() {
                   <Terminal size={20} />
                 </div>
                 <div>
-                  <div className="floating-title">Full-Stack Tech Lead</div>
+                  <div className="floating-title">{t.hero.techLeadTitle}</div>
                   <div className="floating-sub">Goldman Tech PLC</div>
                 </div>
               </div>
@@ -115,8 +115,8 @@ export default function Home() {
                   <Globe size={20} />
                 </div>
                 <div>
-                  <div className="floating-title">4 Languages</div>
-                  <div className="floating-sub">Afan Oromo · Amharic · English · Arabic</div>
+                  <div className="floating-title">{t.hero.fourLanguagesTitle}</div>
+                  <div className="floating-sub">{t.hero.fourLanguagesSub}</div>
                 </div>
               </div>
             </TiltCard>
@@ -155,19 +155,17 @@ console.log('🚀 Ready to engineer modern, scalable software.');`}</code></pre>
       </section>
 
       {/* Animated Tech Solutions Showcase Section */}
-      <section className="section-padding tech-solutions-section">
+      <section className="section-padding tech-solutions-section" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         <div className="container">
           <div className="section-header text-center">
             <div className="badge-chip">
               <Sparkles size={16} />
-              <span>Full-Stack Engineering Lifecycle</span>
+              <span>{t.hero.lifecycleBadge}</span>
             </div>
             <h2 className="section-title">
-              Interactive <span className="gradient-text">Tech Solutions</span> Architecture
+              {t.hero.lifecycleTitlePrefix} <span className="gradient-text">{t.hero.lifecycleTitleHighlight}</span> {t.hero.lifecycleTitleSuffix}
             </h2>
-            <p className="section-subtitle">
-              Visualizing how Worku engineers end-to-end solutions: from cross-platform mobile & web apps to resilient APIs, ERP engines, cloud databases, and zero-trust security.
-            </p>
+            <p className="section-subtitle">{t.hero.lifecycleSubtitle}</p>
           </div>
 
           <TechSolutionsShowcase />
@@ -175,12 +173,12 @@ console.log('🚀 Ready to engineer modern, scalable software.');`}</code></pre>
           <div className="home-explore-strip mt-12">
             <Link to="/insights" className="btn btn-outline">
               <BookOpen size={17} />
-              <span>Read Engineering Insights</span>
+              <span>{t.hero.readInsightsBtn}</span>
               <ArrowRight size={15} />
             </Link>
             <Link to="/gallery" className="btn btn-outline">
               <ImageIcon size={17} />
-              <span>Explore Media &amp; Portrait Gallery</span>
+              <span>{t.hero.exploreGalleryBtn}</span>
               <ArrowRight size={15} />
             </Link>
           </div>

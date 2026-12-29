@@ -4,6 +4,7 @@ import { personalData } from '../portfolioData';
 import { FileText, Printer, X, Mail, Phone, MapPin, Download } from 'lucide-react';
 import { fireConfetti } from '../utils/confetti';
 import { trackEvent } from '../utils/analytics';
+import { useLanguage } from '../context/languageStore';
 
 function downloadAtsResume() {
   const certsText = personalData.certificates
@@ -53,6 +54,7 @@ function downloadAtsResume() {
 }
 
 export default function ResumeModal() {
+  const { t } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
@@ -95,7 +97,7 @@ export default function ResumeModal() {
         title="View & Download Worku Fikadu's Professional CV"
       >
         <FileText size={16} />
-        <span>View CV / Resume</span>
+        <span>{t.common.viewCv}</span>
       </button>
 
       {isOpen && createPortal(

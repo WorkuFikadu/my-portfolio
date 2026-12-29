@@ -28,7 +28,7 @@ export default function Projects() {
 
         <GitHubStatsBar />
 
-        <div className="projects-grid">
+        <div className="projects-grid" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
           {projects.map((project) => (
             <div key={project.id} className="project-card">
               <div className="project-card-header">
@@ -64,7 +64,7 @@ export default function Projects() {
                 <p className="project-desc">{project.description}</p>
 
                 <div className="project-features-list">
-                  <span className="features-label">Key Highlights:</span>
+                  <span className="features-label">{t.projects.highlightsLabel}</span>
                   <ul>
                     {project.features.map((feature, fIdx) => (
                       <li key={fIdx}>

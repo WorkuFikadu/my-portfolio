@@ -107,18 +107,16 @@ export default function ServicesPage() {
           </div>
 
           {/* Interactive Tech Architecture Showcase */}
-          <div className="mt-16 mb-12">
+          <div className="mt-16 mb-12" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <div className="section-header text-center mb-6">
               <div className="badge-chip">
                 <Sparkles size={16} />
-                <span>End-to-End System Integration</span>
+                <span>{t.services.archBadge}</span>
               </div>
               <h2 className="section-title">
-                How We <span className="gradient-text">Architect Your Solutions</span>
+                {t.services.archTitlePrefix} <span className="gradient-text">{t.services.archTitleHighlight}</span>
               </h2>
-              <p className="section-subtitle">
-                A transparent, zero-trust engineering methodology ensuring every app, ERP, and database is secure, performant, and resilient.
-              </p>
+              <p className="section-subtitle">{t.services.archSubtitle}</p>
             </div>
             <TechSolutionsShowcase />
           </div>
@@ -129,16 +127,14 @@ export default function ServicesPage() {
           </div>
 
           {/* Call to Action Banner */}
-          <div className="services-cta-banner card-glass mt-12">
+          <div className="services-cta-banner card-glass mt-12" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
             <div className="cta-banner-content">
-              <h3>Starting a New Business or Modernizing an Existing System?</h3>
-              <p>
-                From custom ERP modules and Telebirr e-commerce integrations to mobile apps and cybersecurity audits, I provide full-cycle engineering and technical direction.
-              </p>
+              <h3>{t.services.ctaTitle}</h3>
+              <p>{t.services.ctaSubtitle}</p>
             </div>
             <div className="cta-banner-actions">
               <Link to="/contact" className="btn btn-primary">
-                <span>Book a Consultation</span>
+                <span>{t.services.ctaBtn}</span>
                 <MessageSquare size={18} />
               </Link>
             </div>

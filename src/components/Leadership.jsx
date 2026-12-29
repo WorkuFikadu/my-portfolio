@@ -28,28 +28,12 @@ export default function Leadership() {
     };
   }, [posterOpen]);
 
-  const coreStrengths = [
-    {
-      title: "Team Collaboration & Mentorship",
-      desc: "Directing daily standups, code reviews, and coordinating multi-disciplinary squads across frontend, backend, UI/UX, and mobile.",
-      icon: <Users size={22} />
-    },
-    {
-      title: "Clean Code & System Architecture",
-      desc: "Prioritizing modular architectures, high maintainability, strict typing, and scalable schema models for Ethiopian business needs.",
-      icon: <Layers size={22} />
-    },
-    {
-      title: "Agile Execution & Delivery",
-      desc: "Translating client requirements into actionable sprint backlogs, test coverage, and continuous deployments.",
-      icon: <Terminal size={22} />
-    }
-  ];
+  const strengthIcons = [<Users key="u" size={22} />, <Layers key="l" size={22} />, <Terminal key="t" size={22} />];
 
   return (
-    <section id="leadership" className="section-padding leadership-section">
+    <section id="leadership" className="section-padding leadership-section" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="container">
-        <div className="section-header text-center" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        <div className="section-header text-center">
           <div className="badge-chip">
             <Shield size={16} />
             <span>{t.leadership.badge}</span>
@@ -62,7 +46,6 @@ export default function Leadership() {
 
         {/* Highlight Showcase Cards */}
         <div className="leadership-showcase-grid">
-          {/* Card 1: Team Photo */}
           <div className="leadership-card">
             <div className="leadership-img-box">
               <img
@@ -71,21 +54,18 @@ export default function Leadership() {
                 className="leadership-img"
               />
               <div className="leadership-badge-overlay">
-                <span>Teamwork Builds Great Products</span>
+                <span>{t.leadership.teamBadge}</span>
               </div>
             </div>
             <div className="leadership-content">
-              <h3>Engineering Leadership & Team Synergy</h3>
-              <p>
-                Leading cross-functional developers (Frontend, Backend, UI/UX, Mobile) at Goldman Tech PLC to engineer reliable software systems for local and international markets.
-              </p>
+              <h3>{t.leadership.teamTitle}</h3>
+              <p>{t.leadership.teamDesc}</p>
               <div className="quote-pill">
-                "{business.quote}"
+                &ldquo;{business.quote}&rdquo;
               </div>
             </div>
           </div>
 
-          {/* Card 2: Executive Desk */}
           <div className="leadership-card">
             <div className="leadership-img-box">
               <img
@@ -94,14 +74,12 @@ export default function Leadership() {
                 className="leadership-img"
               />
               <div className="leadership-badge-overlay gold">
-                <span>Lead · Code · Mentor · Build</span>
+                <span>{t.leadership.execBadge}</span>
               </div>
             </div>
             <div className="leadership-content">
-              <h3>Strategic Execution & Product Delivery</h3>
-              <p>
-                Driving product vision from ideation through architecture to live production. Ensuring systems are scalable, secure, and deliver tangible economic value.
-              </p>
+              <h3>{t.leadership.execTitle}</h3>
+              <p>{t.leadership.execDesc}</p>
               <div className="business-role-tag">
                 <span>{business.role}</span>
                 <span className="dot-sep">•</span>
@@ -113,10 +91,10 @@ export default function Leadership() {
 
         {/* Competencies Row */}
         <div className="leadership-competencies-grid">
-          {coreStrengths.map((item, idx) => (
+          {t.leadership.strengths.map((item, idx) => (
             <div key={idx} className="card-glass competency-card">
               <div className="competency-icon-wrap">
-                {item.icon}
+                {strengthIcons[idx % strengthIcons.length]}
               </div>
               <h4>{item.title}</h4>
               <p>{item.desc}</p>
@@ -135,26 +113,24 @@ export default function Leadership() {
               />
               <div className="cert-hover-overlay">
                 <ZoomIn size={28} className="zoom-icon" />
-                <span>Enlarge Brand Poster</span>
+                <span>{t.leadership.posterEnlarge}</span>
               </div>
             </div>
             <div className="poster-info">
-              <span className="badge-chip">Goldman Tech PLC · Brand Identity</span>
-              <h3>Build · Solve · Lead — Innovating for a Digital Ethiopia</h3>
-              <p>
-                Turning bold ideas into modern, responsive, and user-friendly web applications, business websites, and e-commerce systems built for real-world scale and reliability.
-              </p>
+              <span className="badge-chip">{t.leadership.posterBadge}</span>
+              <h3>{t.leadership.posterTitle}</h3>
+              <p>{t.leadership.posterDesc}</p>
               <div className="poster-highlights">
                 <span>Business Websites</span> • <span>E-Commerce</span> • <span>Web Applications</span>
               </div>
               <div className="mt-6 poster-cta-row">
                 <Link to="/services" className="btn btn-primary btn-sm">
-                  <span>Explore Engineering Services</span>
+                  <span>{t.leadership.exploreServicesBtn}</span>
                   <ArrowRight size={15} />
                 </Link>
                 <Link to="/gallery" className="btn btn-outline btn-sm">
                   <ImageIcon size={15} />
-                  <span>Open Full Media Gallery</span>
+                  <span>{t.leadership.openGalleryBtn}</span>
                 </Link>
               </div>
             </div>
@@ -187,9 +163,9 @@ export default function Leadership() {
               />
             </div>
             <div className="modal-caption-bar">
-              <h4>Goldman Tech PLC — Build · Solve · Lead</h4>
+              <h4>{t.leadership.posterTitle}</h4>
               <p>Worku Fikadu · Software Developer &amp; Technical Team Leader</p>
-              <p className="modal-sub-desc">Turning ideas into modern, responsive, and impactful business websites, e-commerce platforms, and custom web applications.</p>
+              <p className="modal-sub-desc">{t.leadership.posterDesc}</p>
             </div>
           </div>
         </div>,

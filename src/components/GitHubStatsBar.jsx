@@ -2,11 +2,13 @@ import React, { useState, useEffect } from 'react';
 import { Star, GitFork, ExternalLink, Activity } from 'lucide-react';
 import { GithubIcon } from './SocialIcons';
 import { personalData } from '../portfolioData';
+import { useLanguage } from '../context/languageStore';
 
 const CACHE_KEY = 'wf_github_stats_v1';
 const CACHE_TTL_MS = 15 * 60 * 1000;
 
 export default function GitHubStatsBar() {
+  const { t, lang } = useLanguage();
   const [stats, setStats] = useState({
     loading: true,
     live: false,
@@ -95,30 +97,30 @@ export default function GitHubStatsBar() {
   }, []);
 
   return (
-    <div className="github-stats-bar card-glass">
+    <div className="github-stats-bar card-glass" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
       <div className="github-stats-top">
         <div className="github-profile-pill">
           <GithubIcon size={18} />
           <div>
             <strong>@WorkuFikadu</strong>
-            <span>{stats.live ? 'Live GitHub Activity' : 'Featured Engineering Index'}</span>
+            <span>{stats.live ? t.projects.ghLiveLabel : t.projects.ghIndexLabel}</span>
           </div>
         </div>
 
         <div className="github-metrics-row">
           <div className="gh-metric">
             <GitFork size={14} className="text-accent" />
-            <span><strong>{stats.publicRepos}</strong> Public Repos</span>
+            <span><strong>{stats.publicRepos}</strong> {t.projects.ghRepos}</span>
           </div>
           {stats.live && (
             <>
               <div className="gh-metric">
                 <Activity size={14} className="text-emerald" />
-                <span><strong>{stats.followers}</strong> Followers</span>
+                <span><strong>{stats.followers}</strong> {t.projects.ghFollowers}</span>
               </div>
               <div className="gh-metric">
                 <Star size={14} className="text-amber" />
-                <span><strong>{stats.stars}</strong> Recent Stars</span>
+                <span><strong>{stats.stars}</strong> {t.projects.ghStars}</span>
               </div>
             </>
           )}
@@ -130,14 +132,14 @@ export default function GitHubStatsBar() {
           rel="noopener noreferrer"
           className="btn btn-outline btn-sm"
         >
-          <span>GitHub Profile</span>
+          <span>{t.projects.ghProfileBtn}</span>
           <ExternalLink size={13} />
         </a>
       </div>
 
       {stats.recentRepos.length > 0 && (
         <div className="github-recent-repos">
-          <span className="gh-recent-label">Recently Active:</span>
+          <span className="gh-recent-label">{t.projects.ghRecentLabel}</span>
           <div className="gh-recent-chips">
             {stats.recentRepos.map((repo) => (
               <a

@@ -54,15 +54,15 @@ export default function Footer() {
           </button>
         </div>
 
-        <div className="footer-bottom">
-          <p>© {CURRENT_YEAR} {personalData.name}. All rights reserved.</p>
+        <div className="footer-bottom" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+          <p>© {CURRENT_YEAR} {personalData.name}. {t.footer.rightsReserved}</p>
           <div className="footer-meta-right">
             <span className="footer-analytics-pill" title="Cookie-free local session telemetry">
               <Activity size={13} className="text-emerald" />
-              <span>{metrics.pageViews} views · {metrics.uniqueSectionsVisited} sections explored</span>
+              <span>{metrics.pageViews} {t.footer.viewsLabel} · {metrics.uniqueSectionsVisited} {t.footer.sectionsLabel}</span>
             </span>
             <p className="built-with">
-              Built with React.js &amp; modern engineering standards.
+              {t.footer.builtWith}
             </p>
           </div>
         </div>

@@ -124,9 +124,9 @@ TikTok: @worku_goldman`;
         <div className="contact-grid">
           {/* Contact Details & Channels */}
           <div className="contact-info-column">
-            <div className="contact-card card-glass">
-              <h3>Direct Channels</h3>
-              <p>Reach out directly by phone, WhatsApp, email, or explore live code repositories.</p>
+            <div className="contact-card card-glass" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+              <h3>{t.contact.directTitle}</h3>
+              <p>{t.contact.directSub}</p>
 
               <div className="contact-channels-list">
                 <div className="channel-item">
@@ -134,8 +134,8 @@ TikTok: @worku_goldman`;
                     <Phone size={20} />
                   </div>
                   <div className="channel-details">
-                    <span className="channel-label">Primary Phone (Direct &amp; WhatsApp)</span>
-                    <a href={`tel:${contact.primaryPhone}`} className="channel-value bold">
+                    <span className="channel-label">{t.contact.primaryPhoneLabel}</span>
+                    <a href={`tel:${contact.primaryPhone}`} className="channel-value bold" dir="ltr">
                       {contact.primaryPhone}
                     </a>
                   </div>
@@ -146,8 +146,8 @@ TikTok: @worku_goldman`;
                     <Phone size={20} />
                   </div>
                   <div className="channel-details">
-                    <span className="channel-label">Alternative Phone Lines</span>
-                    <div className="alt-phones-row">
+                    <span className="channel-label">{t.contact.altPhoneLabel}</span>
+                    <div className="alt-phones-row" dir="ltr">
                       <a href={`tel:${contact.altPhone1}`} className="channel-value">
                         {contact.altPhone1}
                       </a>
@@ -164,8 +164,8 @@ TikTok: @worku_goldman`;
                     <Mail size={20} />
                   </div>
                   <div className="channel-details">
-                    <span className="channel-label">Official Email</span>
-                    <a href={`mailto:${contact.email}`} className="channel-value bold">
+                    <span className="channel-label">{t.contact.emailLabel}</span>
+                    <a href={`mailto:${contact.email}`} className="channel-value bold" dir="ltr">
                       {contact.email}
                     </a>
                   </div>
@@ -176,7 +176,7 @@ TikTok: @worku_goldman`;
                     <MapPin size={20} />
                   </div>
                   <div className="channel-details">
-                    <span className="channel-label">Current Base</span>
+                    <span className="channel-label">{t.contact.locationLabel}</span>
                     <span className="channel-value">{contact.location}</span>
                   </div>
                 </div>
@@ -206,7 +206,7 @@ TikTok: @worku_goldman`;
               </div>
 
               <div className="social-links-block">
-                <h4>Social &amp; Professional Networks</h4>
+                <h4>{t.contact.socialTitle}</h4>
                 <div className="social-buttons-row">
                   <a href={contact.github} target="_blank" rel="noopener noreferrer" className="social-btn" title="GitHub">
                     <GithubIcon size={20} />
@@ -236,7 +236,7 @@ TikTok: @worku_goldman`;
               </div>
 
               <div className="portfolios-list-block">
-                <h4>Live Hosted Portfolios &amp; Mirrors</h4>
+                <h4>{t.contact.mirrorsTitle}</h4>
                 <div className="portfolios-links-list">
                   {contact.portfolios.map((p, idx) => (
                     <a key={idx} href={p.url} target="_blank" rel="noopener noreferrer" className="portfolio-link-item">
@@ -250,30 +250,30 @@ TikTok: @worku_goldman`;
 
               <div className="copy-signature-box">
                 <div className="copy-sig-header">
-                  <span className="sig-badge">Ready-to-Copy Signature</span>
+                  <span className="sig-badge">{t.contact.signatureTitle}</span>
                   <button type="button" onClick={handleCopySignature} className="btn-copy">
                     {copied ? (
                       <>
                         <Check size={16} className="text-emerald" />
-                        <span>Copied!</span>
+                        <span>{t.common.copied}</span>
                       </>
                     ) : (
                       <>
                         <Copy size={16} />
-                        <span>Copy Signature</span>
+                        <span>{t.contact.copySigBtn}</span>
                       </>
                     )}
                   </button>
                 </div>
-                <pre className="signature-code-block">{professionalSignature}</pre>
+                <pre className="signature-code-block" dir="ltr">{professionalSignature}</pre>
               </div>
             </div>
           </div>
 
           {/* Contact Message Form */}
           <div className="contact-form-column">
-            <div className="form-card card-glass">
-              <div dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+            <div className="form-card card-glass" dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+              <div>
                 <h3>{t.contact.sendTitle}</h3>
                 <p>{t.contact.sendSub}</p>
               </div>
@@ -330,19 +330,19 @@ TikTok: @worku_goldman`;
               ) : (
                 <form onSubmit={handleSubmit} className="contact-form">
                   <div className="form-group">
-                    <label htmlFor="name">Your Name</label>
+                    <label htmlFor="name">{t.contact.nameLabel}</label>
                     <input
                       type="text"
                       id="name"
                       required
-                      placeholder="e.g. Dawit Bekele"
+                      placeholder={t.contact.namePlaceholder}
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                     />
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="email">Your Email Address</label>
+                    <label htmlFor="email">{t.contact.emailInputLabel}</label>
                     <input
                       type="email"
                       id="email"
@@ -354,31 +354,31 @@ TikTok: @worku_goldman`;
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="subject">Subject</label>
+                    <label htmlFor="subject">{t.contact.subjectLabel}</label>
                     <input
                       type="text"
                       id="subject"
                       required
-                      placeholder="Project Collaboration / Opportunity"
+                      placeholder={t.contact.subjectPlaceholder}
                       value={formData.subject}
                       onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
                     />
                   </div>
 
                   <div className="form-group">
-                    <label htmlFor="message">Message</label>
+                    <label htmlFor="message">{t.contact.messageLabel}</label>
                     <textarea
                       id="message"
                       rows="5"
                       required
-                      placeholder="Describe your project, timeline, or requirements..."
+                      placeholder={t.contact.messagePlaceholder}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                     ></textarea>
                   </div>
 
                   <button type="submit" className="btn btn-primary btn-block" disabled={sending}>
-                    <span>{sending ? 'Preparing & Sending...' : t.contact.sendBtn}</span>
+                    <span>{sending ? t.contact.sendingBtn : t.contact.sendBtn}</span>
                     <Send size={18} />
                   </button>
                 </form>

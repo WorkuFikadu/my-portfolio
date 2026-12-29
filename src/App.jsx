@@ -7,6 +7,12 @@ import ParticleBackground from './components/ParticleBackground';
 import CursorGlow from './components/CursorGlow';
 import AiAssistant from './components/AiAssistant';
 import { trackPageView } from './utils/analytics';
+import { useLanguage } from './context/languageStore';
+
+function LocalizedFallback() {
+  const { t } = useLanguage();
+  return <div className="container section-padding text-center">{t.common.loading}</div>;
+}
 
 // Immediate Home route + lazy-loaded secondary routes for fast initial paint
 import Home from './pages/Home';
@@ -41,7 +47,7 @@ function App() {
         <div className="cyber-grid-overlay"></div>
         <Navbar />
         <main className="main-content-flow">
-          <Suspense fallback={<div className="container section-padding text-center">Loading...</div>}>
+          <Suspense fallback={<LocalizedFallback />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<AboutPage />} />

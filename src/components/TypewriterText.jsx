@@ -1,42 +1,49 @@
 import React, { useState, useEffect } from 'react';
-
-const words = [
-  'Full-Stack & AI Systems Engineer',
-  'Technical Team Leader @ Goldman Tech',
-  'Cloud-Native & Azure KEDA Architect',
-  'Flutter & Jetpack Compose Developer',
-  'Jimma University CS Candidate'
-];
+import { useLanguage } from '../context/languageStore';
 
 export default function TypewriterText() {
-  const [index, setIndex] = useState(0);
-  const [subIndex, setSubIndex] = useState(0);
-  const [isDeleting, setIsDeleting] = useState(false);
+  const { t, lang } = useLanguage();
+  const words = t.hero.typewriterWords;
+  const [state, setState] = useState({ lang, index: 0, subIndex: 0, isDeleting: false });
+
+  const activeIndex = state.lang === lang ? state.index % words.length : 0;
+  const activeSub = state.lang === lang ? state.subIndex : 0;
+  const activeDeleting = state.lang === lang ? state.isDeleting : false;
 
   useEffect(() => {
-    if (subIndex === words[index].length + 1 && !isDeleting) {
-      const timeout = setTimeout(() => setIsDeleting(true), 1800);
+    const currentWord = words[activeIndex] || '';
+
+    if (activeSub === currentWord.length + 1 && !activeDeleting) {
+      const timeout = setTimeout(() => {
+        setState({ lang, index: activeIndex, subIndex: activeSub, isDeleting: true });
+      }, 1800);
       return () => clearTimeout(timeout);
     }
 
-    if (subIndex === 0 && isDeleting) {
+    if (activeSub === 0 && activeDeleting) {
       const timeout = setTimeout(() => {
-        setIsDeleting(false);
-        setIndex((prev) => (prev + 1) % words.length);
+        setState({ lang, index: (activeIndex + 1) % words.length, subIndex: 0, isDeleting: false });
       }, 40);
       return () => clearTimeout(timeout);
     }
 
     const timeout = setTimeout(() => {
-      setSubIndex((prev) => prev + (isDeleting ? -1 : 1));
-    }, isDeleting ? 40 : 80);
+      setState({
+        lang,
+        index: activeIndex,
+        subIndex: activeSub + (activeDeleting ? -1 : 1),
+        isDeleting: activeDeleting
+      });
+    }, activeDeleting ? 36 : 72);
 
     return () => clearTimeout(timeout);
-  }, [subIndex, index, isDeleting]);
+  }, [lang, words, activeIndex, activeSub, activeDeleting]);
+
+  const currentText = words[activeIndex] || '';
 
   return (
     <span className="typewriter-dynamic-text">
-      {words[index].substring(0, subIndex)}
+      {currentText.substring(0, activeSub)}
       <span className="typewriter-cursor">|</span>
     </span>
   );
